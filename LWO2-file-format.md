@@ -131,7 +131,7 @@ Signals the start of a new layer. All the data chunks which follow will be inclu
 
 > PNTS { point-location[[VEC12]]((#coordinate))  * }
 
-Lists (_x_,  _y_,  _z_) coordinate triples for a set of points. The number of points in the chunk is just the chunk size divided by 12. The  PNTS  chunk must precede the  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS),  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  and  [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  chunks that refer to it. These chunks list points using a 0-based index into  PNTS.
+Lists (_x_,  _y_,  _z_) coordinate triples for a set of points. The number of points in the chunk is just the chunk size divided by 12. The  PNTS  chunk must precede the  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS),  [VMAP]((#uv-vertex-map))  and  [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  chunks that refer to it. These chunks list points using a 0-based index into  PNTS.
 
 The LightWave® coordinate system is left-handed, with +X to the right or east, +Y upward, and +Z forward or north. Object files don't contain explicit units, but by convention the unit is meters. Coordinates in  PNTS  are relative to the pivot point of the layer.
 
@@ -144,33 +144,33 @@ Associates a set of floating-point vectors with a set of points.  VMAPs begin wi
 
 Some common type codes are
 
-> **PICK**
-> 
-> Selection set. This is a  VMAP  of dimension 0 that marks points for quick selection by name during modeling. It has no effect on the geometry of the object.
-> 
-> **WGHT**
-> 
-> Weight maps have a dimension of 1 and are generally used to alter the influence of deformers such as bones. Weights can be positive or negative, and the default weight for unmapped vertices is 0.0.
-> 
-> **MNVW**
-> 
-> Subpatch weight maps affect the shape of geometry created by subdivision patching.
-> 
-> **TXUV**
-> 
-> UV texture maps have a dimension of 2.
-> 
-> **RGB**,  **RGBA**
-> 
-> Color maps, with a dimension of 3 or 4.
-> 
-> **MORF**
-> 
-> These contain vertex displacement deltas.
-> 
-> **SPOT**
-> 
-> These contain absolute vertex displacements (alternative vertex positions).
+- **PICK**
+
+    - Selection set. This is a  VMAP  of dimension 0 that marks points for quick selection by name during modeling. It has no effect on the geometry of the object.
+
+- **WGHT**
+
+    - Weight maps have a dimension of 1 and are generally used to alter the influence of deformers such as bones. Weights can be positive or negative, and the default weight for unmapped vertices is 0.0.
+
+- **MNVW**
+
+    - Subpatch weight maps affect the shape of geometry created by subdivision patching.
+
+- **TXUV**
+
+    - UV texture maps have a dimension of 2.
+
+- **RGB**,  **RGBA**
+
+    - Color maps, with a dimension of 3 or 4.
+
+- **MORF**
+
+    - These contain vertex displacement deltas.
+
+- **SPOT**
+
+    - These contain absolute vertex displacements (alternative vertex positions).
 
 Other widely used map types will almost certainly appear in the future.
 
@@ -187,18 +187,18 @@ A list of polygons for the current layer. Possible polygon types include:
 - **CURV**
 
     - Catmull-Rom splines. These are used during modeling and are currently ignored by the renderer.
-> 
-> **PTCH**
-> 
-> Subdivision patches. The  POLS  chunk contains the definition of the control cage polygons, and the patch is created by subdividing these polygons. The renderable geometry that results from subdivision is determined interactively by the user through settings within LightWave®. The subdivision method is undocumented.
-> 
-> **MBAL**
-> 
-> Metaballs. These are single-point polygons. The points are associated with a  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  of type  MBAL  that contains the radius of influence of each metaball. The renderable polygonal surface constructed from a set of metaballs is inferred as an isosurface on a scalar field derived from the sum of the influences of all of the metaball points.
-> 
-> **BONE**
-> 
-> Line segments representing the object's skeleton. These are converted to bones for deformation during rendering.
+
+- **PTCH**
+
+    - Subdivision patches. The  POLS  chunk contains the definition of the control cage polygons, and the patch is created by subdividing these polygons. The renderable geometry that results from subdivision is determined interactively by the user through settings within LightWave®. The subdivision method is undocumented.
+
+- **MBAL**
+
+    - Metaballs. These are single-point polygons. The points are associated with a  [VMAP]((#uv-vertex-map))  of type  MBAL  that contains the radius of influence of each metaball. The renderable polygonal surface constructed from a set of metaballs is inferred as an isosurface on a scalar field derived from the sum of the influences of all of the metaball points.
+
+- **BONE**
+
+    - Line segments representing the object's skeleton. These are converted to bones for deformation during rendering.
 
 Each polygon is defined by a vertex count followed by a list of indexes into the most recent  [PNTS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PNTS)  chunk. The maximum number of vertices is 1023. The 6 high-order bits of the vertex count are flag bits with different meanings for each polygon type. When reading  POLS, remember to mask out the  flags  to obtain  numverts. (For  CURV  polygon: The two low order flags are for continuity control point toggles. The four remaining high order flag bits are additional vertex count bits; this brings the maximum number of vertices for  CURV  polygons to 2^14 = 16383.)
 
@@ -235,13 +235,13 @@ _Discontinuous Vertex Mapping_
 **VMAD { type[[ID4]](#id-tag), dimension[[U2]](#unsigned-integer), name[[S0]](#string),  
 ( vert[[VX]]((#variable-length-index)), poly[[VX]]((#variable-length-index)), value[[F4]](#float)  # dimension )* }**
 
-(Introduced with LightWave® 6.5.) Associates a set of floating-point vectors with the vertices of specific polygons.  VMADs are similar to  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)s, but they assign vectors to polygon vertices rather than points. For a given mapping, a  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  always assigns only one vector to a point, while a  VMAD  can assign as many vectors to a point as there are polygons sharing the point.
+(Introduced with LightWave® 6.5.) Associates a set of floating-point vectors with the vertices of specific polygons.  VMADs are similar to  [VMAP]((#uv-vertex-map))s, but they assign vectors to polygon vertices rather than points. For a given mapping, a  [VMAP]((#uv-vertex-map))  always assigns only one vector to a point, while a  VMAD  can assign as many vectors to a point as there are polygons sharing the point.
 
 The motivation for  VMADs is the problem of seams in UV texture mapping. If a UV map is topologically equivalent to a cylinder or a sphere, a seam is formed where the opposite edges of the map meet. Interpolation of UV coordinates across this discontinuity is aesthetically and mathematically incorrect. The  VMAD  substitutes an equivalent mapping that interpolates correctly. It only needs to do this for polygons in which the seam lies.
 
-VMAD  chunks are paired with  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)s of the same name, if they exist. The vector values in the  VMAD  will then replace those in the corresponding  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP), but only for calculations involving the specified polygons. When the same points are used for calculations on polygons not specified in the  VMAD, the  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  values are used.
+VMAD  chunks are paired with  [VMAP]((#uv-vertex-map))s of the same name, if they exist. The vector values in the  VMAD  will then replace those in the corresponding  [VMAP]((#uv-vertex-map)), but only for calculations involving the specified polygons. When the same points are used for calculations on polygons not specified in the  VMAD, the  [VMAP]((#uv-vertex-map))  values are used.
 
-VMADs need not be associated with a  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP). They can also be used simply to define a (discontinuous) per-polygon mapping. But not all mapping types are valid for  VMADs, since for some types it makes no sense for points to have more than one map value.  TXUV,  RGB,  RGBA  and  WGHT  types are supported for  VMADs, for example, while  MORF  and  SPOT  are not.  VMADs of unsupported types are preserved but never evaluated.
+VMADs need not be associated with a  [VMAP]((#uv-vertex-map)). They can also be used simply to define a (discontinuous) per-polygon mapping. But not all mapping types are valid for  VMADs, since for some types it makes no sense for points to have more than one map value.  TXUV,  RGB,  RGBA  and  WGHT  types are supported for  VMADs, for example, while  MORF  and  SPOT  are not.  VMADs of unsupported types are preserved but never evaluated.
 
 _Vertex Map Parameter_
 
@@ -685,7 +685,7 @@ _Vertex Color Map_
 
 **VCOL { intensity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index)), vmap-type[[ID4]](#id-tag), name[[S0]](#string)  }**
 
-The vertex color map subchunk identifies an  RGB  or  RGBA  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  that will be used to color the surface.
+The vertex color map subchunk identifies an  RGB  or  RGBA  [VMAP]((#uv-vertex-map))  that will be used to color the surface.
 
 ### Surface Blocks
 
@@ -897,11 +897,11 @@ _Image Wrap Amount_
 
 For cylindrical and spherical projections, these parameters control how many times the image repeats over each full interval.
 
-_UV Vertex Map_
+##### _UV Vertex Map_
 
-**VMAP { txuv-map-name[[S0]](#string)  }**
+> VMAP { txuv-map-name[[S0]](#string)  }
 
-For UV projection, which depends on texture coordinates at each vertex, this selects the name of the  TXUV  [vertex map](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  that contains those coordinates.
+For UV projection, which depends on texture coordinates at each vertex, this selects the name of the  TXUV  [vertex map]((#uv-vertex-map))  that contains those coordinates.
 
 ##### _Antialiasing Strength_
 
@@ -1128,7 +1128,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 > [VALU](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_VALU)  Procedural Texture Value  
 > [VCOL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_VCOL)  Surface Vertex Color Map  
 > [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  Discontinuous Vertex Map  
-> [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  Vertex Map  
+> [VMAP]((#uv-vertex-map))  Vertex Map  
 > [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_VMAP)  Image Map UV Vertex Map  
 >   
 > [WRAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRAP)  Image Map Wrap Options  
