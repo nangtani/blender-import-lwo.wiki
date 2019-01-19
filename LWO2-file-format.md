@@ -22,7 +22,7 @@ This document describes the LWO2 file format for 3D objects used by LightWave®.
         -   [Shaders](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_shdr)
 -   [Chunk Index](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_indx)
 
-###Introduction
+### Introduction
 
 The data in LightWave 3D® object files comprise the points, polygons and surfaces that describe the geometry and appearance of an object. "Polygons" here means any of several geometric elements (faces, curves or patches, for example) defined by an ordered list of points, and "surfaces" refers to the collection of attributes, sometimes called materials, that define the visual surface properties of polygons.
 
