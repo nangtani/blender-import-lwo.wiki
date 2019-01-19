@@ -76,7 +76,7 @@ _Coordinate_
 **VEC12 ::= X[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), Y[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), Z[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
 3D coordinates are written as an XYZ vector in floating point format. The values are distances along the X, Y, and Z axes.
 
-_Percentage_
+##### _Percentage_
 
 **FP4 ::= fraction[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
 Percentages are written as floats, with 1.0 representing 100%.
@@ -419,7 +419,7 @@ Except for the  TIME  subchunk, the subchunks after the source subchunk modify t
 
 _Time_
 
-**TIME { start-time[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), duration[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), frame-rate[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  }**
+**TIME { start-time[[FP4]](#percentage), duration[[FP4]](#percentage), frame-rate[[FP4]](#percentage)  }**
 
 Defines source times for an animated clip.
 
@@ -449,25 +449,25 @@ Contains the index to the current image dithering.
 
 _Contrast_
 
-**CONT { contrast-delta[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**CONT { contrast-delta[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 RGB levels are altered in proportion to their distance from 0.5. Positive deltas move the levels toward one of the extremes (0.0 or 1.0), while negative deltas move them toward 0.5. The default is 0.
 
 _Brightness_
 
-**BRIT { brightness-delta[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**BRIT { brightness-delta[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The delta is added to the RGB levels. The default is 0.
 
 _Saturation_
 
-**SATR { saturation-delta[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**SATR { saturation-delta[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The saturation of an RGB color is defined as  (max - min)/max, where  max  and  min  are the maximum and minimum of the three RGB levels. This is a measure of the intensity or purity of a color. Positive deltas turn up the saturation by increasing the  maxcomponent and decreasing the  min  one, and negative deltas have the opposite effect. The default is 0.
 
 _Hue_
 
-**HUE { hue-rotation[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**HUE { hue-rotation[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The hue of an RGB color is an angle defined as
 
@@ -517,25 +517,25 @@ The base color of the surface, which is the color that lies under all the other 
 
 _Base Shading Values_
 
-**DIFF, LUMI, SPEC, REFL, TRAN, TRNL { intensity[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**DIFF, LUMI, SPEC, REFL, TRAN, TRNL { intensity[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The base level of the surface's diffuse, luminosity, specular, reflection, transparency, or translucency settings. Except for diffuse, if any of these subchunks is absent for a surface, a value of zero is assumed. The default diffuse value is 1.0.
 
 _Specular Glossiness_
 
-**GLOS { glossiness[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**GLOS { glossiness[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Glossiness controls the falloff of specular highlights. The intensity of a specular highlight is calculated as cos_n_  _a_, where  _a_  is the angle between the reflection and view vectors. The power  _n_  is the specular exponent. The  GLOS  chunk stores a glossiness  _g_  as a floating point fraction related to  _n_  by:  _n_  = 2(10_g_  + 2). A glossiness of 20% (0.2) gives a specular exponent of 24, or 16, equivalent to the "Low" glossiness preset in versions of LightWave® prior to 6.0. Likewise 40% is 64 or "Medium," 60% is 256 or "High," and 80% is 1024 or "Maximum." The  GLOS  subchunk is only meaningful when the specularity in  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/s_Shad)  is non-zero. If  GLOS  is missing, a value of 40% is assumed.
 
 _Diffuse Sharpness_
 
-**SHRP { sharpness[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**SHRP { sharpness[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Diffuse sharpness models non-Lambertian surfaces. The sharpness refers to the transition from lit to unlit portions of the surface, where the difference in diffuse shading is most obvious. For a sharpness of 0.0, diffuse shading of a sphere produces a linear gradient. A sharpness of 50% (0.5) corresponds to the fixed "Sharp Terminator" switch in versions of LightWave® prior to 6.0. It produces planet-like shading on a sphere, with a brightly lit day side and a rapid falloff near the day/night line (the terminator). 100% sharpness is more like the Moon, with no falloff until just before the terminator.
 
 _Bump Intensity_
 
-**BUMP { strength[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**BUMP { strength[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Bump strength scales the height of the bumps in the gradient calculation. Higher values have the effect of increasing the contrast of the bump shading. The default value is 1.0.
 
@@ -589,7 +589,7 @@ This angle is the heading angle of the reflection map seam. If missing, a value 
 
 _Reflection Blurring_
 
-**RBLR { blur-percentage[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**RBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The amount of blurring of reflections. The default is zero.
 
@@ -613,25 +613,25 @@ Like  [RIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RI
 
 _Refraction Blurring_
 
-**TBLR { blur-percentage[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**TBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The amount of refraction blurring. The default is zero.
 
 _Color Highlights_
 
-**CLRH { color-highlights[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**CLRH { color-highlights[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Specular highlights are ordinarily the color of the incident light. Color highlights models the behavior of dialectric and conducting materials, in which the color of the specular highlight tends to be closer to the color of the material. A higher color highlight value blends more of the surface color and less of the incident light color.
 
 _Color Filter_
 
-**CLRF { color-filter[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**CLRF { color-filter[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The color filter percentage determines the amount by which rays passing through a transparent surface are tinted by the color of the surface.
 
 _Additive Transparency_
 
-**ADTR { additive[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**ADTR { additive[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Additive transparency is a simple rendering trick that works independently of the mechanism associated with the  [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TRAN)  and related settings. The color of the surface is added to the color of the scene elements behind it in a proportion controlled by the additive value.
 
@@ -651,7 +651,7 @@ The line effect draws the surface as a wireframe of the polygon edges. Currently
 
 _Alpha Mode_
 
-**ALPH { mode[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_U2), value[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  }**
+**ALPH { mode[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_U2), value[[FP4]](#percentage)  }**
 
 The alpha mode defines the alpha channel output options for the surface.
 
@@ -673,7 +673,7 @@ The alpha mode defines the alpha channel output options for the surface.
 
 _Vertex Color Map_
 
-**VCOL { intensity[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), vmap-type[[ID4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ID4), name[[S0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_S0)  }**
+**VCOL { intensity[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), vmap-type[[ID4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ID4), name[[S0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_S0)  }**
 
 The vertex color map subchunk identifies an  RGB  or  RGBA  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  that will be used to color the surface.
 
@@ -744,7 +744,7 @@ True if the texture layer or shader should be evaluated during rendering. If  EN
 
 _Opacity_
 
-**OPAC { type[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), opacity[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**OPAC { type[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), opacity[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Opacity is valid only for texture layers. It specifies how opaque the layer is with respect to the layers before it (beneath it) on the same channel, or how the layer is combined with the previous layers. The types can be
 
@@ -883,7 +883,7 @@ If no wrap options are specified, 1 is assumed.
 
 _Image Wrap Amount_
 
-**WRPW, WRPH { cycles[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**WRPW, WRPH { cycles[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 For cylindrical and spherical projections, these parameters control how many times the image repeats over each full interval.
 
@@ -895,7 +895,7 @@ For UV projection, which depends on texture coordinates at each vertex, this sel
 
 ##### _Antialiasing Strength_
 
-**AAST { flags[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), antialising-strength[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  }**
+**AAST { flags[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), antialising-strength[[FP4]](#percentage)  }**
 
 The low bit of the flags word is an enable flag for texture antialiasing. The antialiasing strength is proportional to the width of the sample filter, so larger values sample a larger area of the image.
 
@@ -907,13 +907,13 @@ Pixel blending enlarges the sample filter when it would otherwise be smaller tha
 
 _Sticky Projection_
 
-**STCK { on-off[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), time[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  }**
+**STCK { on-off[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), time[[FP4]](#percentage)  }**
 
 The "sticky" or fixed projection time for front projection image maps. When on, front projections will be fixed at the given time.
 
 _Texture Amplitude_
 
-**TAMP { amplitude[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**TAMP { amplitude[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Appears in image texture layers applied to the bump channel. Texture amplitude scales the bump height derived from the pixel values. The default is 1.0.
 
@@ -929,7 +929,7 @@ If the procedural has an axis, it may be defined with this chunk using a value o
 
 _Basic Value_
 
-**VALU { value[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  # (1, 3) }**
+**VALU { value[[FP4]](#percentage)  # (1, 3) }**
 
 Procedurals are often modulations between the current channel value and another value, given here. This may be a scalar or a vector.
 
@@ -969,7 +969,7 @@ The name of a scene item. This is used when the input parameter is derived from 
 
 _Gradient Range_
 
-**GRST, GREN { input-range[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  }**
+**GRST, GREN { input-range[[FP4]](#percentage)  }**
 
 The start and end of the input range. These values only affect the display of the gradient in the user interface. They don't affect rendering.
 
@@ -981,7 +981,7 @@ The repeat mode. This is currently undefined.
 
 _Key Values_
 
-**FKEY { ( input[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4), output[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  # 4 )* }**
+**FKEY { ( input[[FP4]](#percentage), output[[FP4]](#percentage)  # 4 )* }**
 
 The transfer function is defined by an array of keys, each with an input value and an RGBA output vector. Given an input value, the gradient can be evaluated by selecting the keys whose positions bracket the value and interpolating between their outputs. If the input value is lower than the first key or higher than the last key, the gradient value is the value of the closest key.
 
