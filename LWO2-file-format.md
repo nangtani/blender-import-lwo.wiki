@@ -15,12 +15,12 @@ This document describes the LWO2 file format for 3D objects used by LightWave®.
     -   [Basic Surface Parameters](#basic-surface-parameters)
     -   [Surface Blocks](#surface-blocks)
         -   [Ordinal Strings](#ordinal-strings)
-        -   [Block Headers](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_blokhd)
-        -   [Texture Mapping](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_tmap)
-        -   [Image Maps](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_imap)
-        -   [Procedurals](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_proc)
-        -   [Gradients](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_grad)
-        -   [Shaders](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_shdr)
+        -   [Block Headers](#block-headers)
+        -   [Texture Mapping](#texture-mapping)
+        -   [Image Maps](#image-maps)
+        -   [Procedurals](#procedural-textures)
+        -   [Gradients](#gradient-textures)
+        -   [Shaders](#shaders)
 -   [Chunk Index](#chunk-index)
 
 ## Introduction
@@ -715,7 +715,7 @@ Ordinals can't end on a 1, since that would prevent arbitrary insertion of other
 
 where there's no daylight between the two ordinals for inserting another block.
 
-**Block Headers**
+#### Block Headers
 
 Every block contains a header subchunk.
 
@@ -765,7 +765,7 @@ _Displacement Axis_
 
 For displacement mapping, defines the plane from which displacements will occur. The value is 0, 1 or 2 for the X, Y or Z axis.
 
-**Texture Mapping**
+#### Texture Mapping
 
 Image map and procedural textures employ the  TMAP  subchunk to define the mapping they use to get from object or world coordinate space to texture space.
 
@@ -811,7 +811,7 @@ _Coordinate System_
 
 The coordinate system can be 0 for object coordinates (the default if the chunk is missing) or 1 for world coordinates.
 
-**Image Maps**
+#### Image Maps
 
 Texture blocks with a header type of  IMAP  are image maps. These use an image to modulate one of the surface channels. In addition to the basic parameters listed below, the block may also contain a  [TMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_TMAP)  chunk.
 
@@ -917,7 +917,7 @@ _Texture Amplitude_
 
 Appears in image texture layers applied to the bump channel. Texture amplitude scales the bump height derived from the pixel values. The default is 1.0.
 
-**Procedural Textures**
+#### Procedural Textures
 
 Texture blocks of type  PROC  are procedural textures that modulate the value of a surface channel algorithmically.
 
@@ -939,7 +939,7 @@ _Algorithm and Parameters_
 
 The  FUNC  subchunk names the procedural and stores its parameters. The name will often map to a plug-in name. The variable-length data following the name belongs to the procedural.
 
-**Gradient Textures**
+#### Gradient Textures
 
 Texture blocks of type  GRAD  are gradient textures that modify a surface channel by mapping an input parameter through an arbitrary transfer function. Gradients are represented to the user as a line containing keys. Each key is a color, and the gradient function is an interpolation of the keys in RGB space. The input parameter selects a point on the line, and the output of the texture is the value of the gradient at that point.
 
@@ -995,7 +995,7 @@ An array of integers defining the interpolation for the span preceding each key.
 > 1 - Spline  
 > 2 - Step
 
-**Shaders**
+#### Shaders
 
 Shaders are  [BLOK](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_BLOK)  subchunks with a header type of  SHDR. They are applied to a surface after all basic channels and texture layers are evaluated, and in the order specified by the ordinal sequence. The only header chunk they support is  ENAB  and they need only one data chunk to describe them.
 
