@@ -204,36 +204,36 @@ Each polygon is defined by a vertex count followed by a list of indexes into the
 
 When writing  POLS, the vertex list for each polygon should begin at a convex vertex and proceed clockwise as seen from the visible side of the polygon. LightWave® polygons are single-sided (although  [double-sidedness](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SIDE)  is a possible surface property), and the normal is defined as the cross product of the first and last edges.
 
-_Tag Strings_
+##### _Tag Strings_
 
-**TAGS { tag-string[[S0]](#string)  * }**
+> TAGS { tag-string[[S0]](#string)  * }
 
-Lists the tag strings that can be associated with polygons by the  [PTAG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PTAG)  chunk.
+Lists the tag strings that can be associated with polygons by the  [PTAG]((#polygon-tag-mapping))  chunk.
 
-_Polygon Tag Mapping_
+##### _Polygon Tag Mapping_
 
-**PTAG { type[[ID4]](#id-tag), ( poly[[VX]]((#variable-length-index)), tag[[U2]](#unsigned-integer)  )* }**
+> PTAG { type[[ID4]](#id-tag), ( poly[[VX]]((#variable-length-index)), tag[[U2]](#unsigned-integer)  )* }
 
 Associates tags of a given type with polygons in the most recent  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS)  chunk. The most common polygon tag types are
 
-> **SURF**
-> 
-> The surface assigned to the polygon. The actual surface attributes are found by matching the name in the  [TAGS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TAGS)  chunk with the name in a  [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  chunk.
-> 
-> **PART**
-> 
-> The part the polygon belongs to. Parts are named groups of polygons analogous to point selection sets (but a polygon can belong to only one part).
-> 
-> **SMGP**
-> 
-> The smoothing group the polygon belongs to. Shading is only interpolated within a smoothing group, not across groups.
+-  **SURF**
 
-The polygon is identified by an index into the previous  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS)  chunk, and the tag is given by an index into the previous  [TAGS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TAGS)  chunk. Not all polygons will have a value for every tag type. The behavior for polygons lacking a given tag depends on the type.
+    - The surface assigned to the polygon. The actual surface attributes are found by matching the name in the [TAGS]((#tag-strings))  chunk with the name in a [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  chunk.
+ 
+-  **PART**
 
-_Discontinuous Vertex Mapping_
+    - The part the polygon belongs to. Parts are named groups of polygons analogous to point selection sets (but a polygon can belong to only one part).
 
-**VMAD { type[[ID4]](#id-tag), dimension[[U2]](#unsigned-integer), name[[S0]](#string),  
-( vert[[VX]]((#variable-length-index)), poly[[VX]]((#variable-length-index)), value[[F4]](#float)  # dimension )* }**
+-  **SMGP**
+
+    - The smoothing group the polygon belongs to. Shading is only interpolated within a smoothing group, not across groups.
+
+The polygon is identified by an index into the previous  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS)  chunk, and the tag is given by an index into the previous  [TAGS]((#tag-strings))  chunk. Not all polygons will have a value for every tag type. The behavior for polygons lacking a given tag depends on the type.
+
+##### Discontinuous Vertex Mapping_
+
+> VMAD { type[[ID4]](#id-tag), dimension[[U2]](#unsigned-integer), name[[S0]](#string),  
+( vert[[VX]]((#variable-length-index)), poly[[VX]]((#variable-length-index)), value[[F4]](#float)  # dimension )* }
 
 (Introduced with LightWave® 6.5.) Associates a set of floating-point vectors with the vertices of specific polygons.  VMADs are similar to  [VMAP]((#uv-vertex-map))s, but they assign vectors to polygon vertices rather than points. For a given mapping, a  [VMAP]((#uv-vertex-map))  always assigns only one vector to a point, while a  VMAD  can assign as many vectors to a point as there are polygons sharing the point.
 
@@ -243,57 +243,58 @@ VMAD  chunks are paired with  [VMAP]((#uv-vertex-map))s of the same name, if the
 
 VMADs need not be associated with a  [VMAP]((#uv-vertex-map)). They can also be used simply to define a (discontinuous) per-polygon mapping. But not all mapping types are valid for  VMADs, since for some types it makes no sense for points to have more than one map value.  TXUV,  RGB,  RGBA  and  WGHT  types are supported for  VMADs, for example, while  MORF  and  SPOT  are not.  VMADs of unsupported types are preserved but never evaluated.
 
-_Vertex Map Parameter_
+##### _Vertex Map Parameter_
 
-**VMPA { UV subdivision type[[I4]](#signed-integer), sketch color[[I4]](#signed-integer)  }**
+> VMPA { UV subdivision type[[I4]](#signed-integer), sketch color[[I4]](#signed-integer)  }
 
 Describes special properties of VMAPs.  
 The UV subdivision type ids are:  
-`0 - linear  
+
+>0 - linear  
 1 - subpatch  
 2 - subpatch linear corners  
 3 - subpatch linear edges  
-4 - subpatch disco edges`
+4 - subpatch disco edges
 
-_Envelope Definition_
+##### _Envelope Definition_
 
-**[ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)  { index[[VX]]((#variable-length-index)), attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }**
+> [ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)  { index[[VX]]((#variable-length-index)), attributes[[SUB-CHUNK]]((#chunks))  * }
 
 An array of keys. Each  ENVL  chunk defines the value of a single parameter channel as a function of time. The index is used to identify this envelope uniquely and can have any non-zero value less than 0x1000000. Following the index is a collection of subchunks that describe the envelope. These are documented below, in the  [Envelope Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)section.
 
-_Image or Image Sequence_
+##### _Image or Image Sequence_
 
-**[CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_clip)  { index[[U4]](#unsigned-integer), attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }**
+> [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_clip)  { index[[U4]](#unsigned-integer), attributes[[SUB-CHUNK]]((#chunks))  * }
 
 Describes an image or a sequence of images. Surface definitions specify images by referring to  CLIP  chunks. The term "clip" is used to describe these because they can be numbered sequences or animations as well as stills. The index identifies this clip uniquely and may be any non-zero value less than 0x1000000. The filename and any image processing modifiers follow as a variable list of subchunks, which are documented below in the  [Clip Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_clip)  section.
 
-_Surface Definition_
+##### _Surface Definition_
 
-**[SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_surf)  { name[[S0]](#string), source[[S0]](#string), attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }**
+> [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_surf)  { name[[S0]](#string), source[[S0]](#string), attributes[[SUB-CHUNK]]((#chunks))  * }
 
-Describes the shading attributes of a surface. The name uniquely identifies the surface. This is the string that's stored in  [TAGS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TAGS)  and referenced by tag index in  [PTAG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PTAG). If the source name is non-null, then this surface is derived from, or composed with, the source surface. The base attributes of the source surface can be overridden by this surface, and texture blocks can be added to the source surface. The material attributes follow as a variable list of subchunks documented below in the  [Surface Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_surf)  section.
+Describes the shading attributes of a surface. The name uniquely identifies the surface. This is the string that's stored in  [TAGS]((#tag-strings))  and referenced by tag index in  [PTAG]((#polygon-tag-mapping)). If the source name is non-null, then this surface is derived from, or composed with, the source surface. The base attributes of the source surface can be overridden by this surface, and texture blocks can be added to the source surface. The material attributes follow as a variable list of subchunks documented below in the  [Surface Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_surf)  section.
 
-_Bounding Box_
+##### _Bounding Box_
 
-**BBOX { min[[VEC12]]((#coordinate)), max[[VEC12]]((#coordinate))  }**
+> BBOX { min[[VEC12]]((#coordinate)), max[[VEC12]]((#coordinate))  }
 
 Store the bounding box for the vertex data in a layer. Optional. The  min  and  max  vectors are the lower and upper corners of the bounding box.
 
-_Description Line_
+##### _Description Line_
 
-**DESC { description-line[[S0]](#string)  }**
+> DESC { description-line[[S0]](#string)  }
 
 Store an object description. Optional. This should be a simple line of upper and lowercase characters, punctuation and spaces which describes the contents of the object file. There should be no control characters in this text string and it should generally be kept short.
 
-_Commentary Text_
+##### _Commentary Text_
 
-**TEXT { comment[[S0]](#string)  }**
+> TEXT { comment[[S0]](#string)  }
 
 Store comments about the object. Optional. The text is just like the  [DESC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_DESC)  chunk, but it can be about any subject, it may contain newline characters and it does not need to be particularly short.
 
-_Thumbnail Icon Image_
+##### _Thumbnail Icon Image_
 
-**ICON { encoding[[U2]](#unsigned-integer), width[[U2]](#unsigned-integer), data[[U1]](#unsigned-integer)  * }**
+> ICON { encoding[[U2]](#unsigned-integer), width[[U2]](#unsigned-integer), data[[U1]](#unsigned-integer)  * }
 
 An iconic or thumbnail image for the object which can be used when viewing the file in a browser. Currently the only suported  encoding  is 0, meaning uncompressed RGB byte triples. The  width  is the number of pixels in each row of the image, and the height (number of rows) is  (chunkSize - 4)/width. This chunk is optional.
 
@@ -691,7 +692,7 @@ The vertex color map subchunk identifies an  RGB  or  RGBA  [VMAP]((#uv-vertex-m
 
 A surface may contain any number of  _blocks_  which hold texture layers or shaders. Each block is defined by a subchunk with the following format.
 
-> BLOK { header[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH), attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }
+> BLOK { header[[SUB-CHUNK]]((#chunks)), attributes[[SUB-CHUNK]]((#chunks))  * }
 
 Since this regular expression hides much of the structure of a block, it may be helpful to visualize a typical texture block in outline form.
 
@@ -729,7 +730,7 @@ where there's no daylight between the two ordinals for inserting another block.
 
 Every block contains a header subchunk.
 
-> block-header { ordinal[[S0]](#string), block-attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }
+> block-header { ordinal[[S0]](#string), block-attributes[[SUB-CHUNK]]((#chunks))  * }
 
 The ID of the header subchunk identifies the block type and can be one of the following.
 
@@ -779,7 +780,7 @@ For displacement mapping, defines the plane from which displacements will occur.
 
 Image map and procedural textures employ the  TMAP  subchunk to define the mapping they use to get from object or world coordinate space to texture space.
 
-> TMAP { attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }
+> TMAP { attributes[[SUB-CHUNK]]((#chunks))  * }
 
 The  TMAP  subchunk contains a set of attribute chunks which describe the different aspects of this mapping.
 
@@ -1091,7 +1092,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 > [POST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_POST)  Envelope Post-Behavior  
 > [PRE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_PRE) Envelope Pre-Behavior  
 > [PROJ](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_PROJ)  Image Map Projection Mode  
-> [PTAG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PTAG)  Polygon Tag Mapping  
+> [PTAG]((#polygon-tag-mapping))  Polygon Tag Mapping  
 >   
 > [RBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RBLR)  Reflection Blurring  
 > [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Reflectivity  
@@ -1113,7 +1114,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 > [STIL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_STIL)  Clip Still Image  
 > [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  Surface Definition  
 >   
-> [TAGS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TAGS)  Tag Strings  
+> [TAGS]((#tag-strings))  Tag Strings  
 > [TAMP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_TAMP)  Image Map Texture Amplitude  
 > [TBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TBLR)  Refraction Blurring  
 > [TEXT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TEXT)  Commentary Text  
