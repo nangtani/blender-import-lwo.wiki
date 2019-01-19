@@ -12,9 +12,9 @@ This document describes the LWO2 file format for 3D objects used by LightWave®.
 -   [Envelope Subchunks](#envelope-subchunks)
 -   [Clip Subchunks](#clip-subchunks)
 -   [Surface Subchunks](#surface-subchunks)
-    -   [Basic Surface Parameters](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_base)
-    -   [Surface Blocks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_blok)
-        -   [Ordinal Strings](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_Ord)
+    -   [Basic Surface Parameters](#basic-surface-parameters)
+    -   [Surface Blocks](#surface-blocks)
+        -   [Ordinal Strings](#ordinal-strings)
         -   [Block Headers](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_blokhd)
         -   [Texture Mapping](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_tmap)
         -   [Image Maps](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_imap)
@@ -505,7 +505,7 @@ Pixel filters may also be used as clip modifiers, and they are stored and used i
 
 The subchunks found in  [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  chunks can be divided into two types. Basic surface parameters are stored in simple subchunks with no nested subchunks, while texture and shader data is stored in surface blocks containing nested subchunks.
 
-**Basic Surface Parameters**
+### Basic Surface Parameters
 
 The following surface subchunks define the base characteristics of a surface. These are the "start" values for the surface, prior to texturing and plug-in shading, and correspond to the options on the main window of the LightWave® Surface Editor. Even if textures and shaders completely obscure the base appearance of the surface in final rendering, these settings are still used for previewing and real-time rendering.
 
@@ -677,7 +677,7 @@ _Vertex Color Map_
 
 The vertex color map subchunk identifies an  RGB  or  RGBA  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  that will be used to color the surface.
 
-**Surface Blocks**
+### Surface Blocks
 
 A surface may contain any number of  _blocks_  which hold texture layers or shaders. Each block is defined by a subchunk with the following format.
 
@@ -698,7 +698,7 @@ Since this regular expression hides much of the structure of a block, it may be 
 
 The first subchunk is the header. The subchunk ID specifies the block type, and the subchunks within the header subchunk define properties that are common to all block types. The ordinal string defines the sorting order of the block relative to other blocks. The header is followed by other subchunks specific to each type. For some texture layers, one of these will be a texture mapping subchunk that defines the mapping from object to texture space. All of these components are explained in the following sections.
 
-**Ordinal Strings**
+#### Ordinal Strings
 
 Each  BLOK  represents a texture layer applied to one of the surface channels, or a shader plug-in applied to the surface. If more than one layer is applied to a channel, or more than one shader is applied to the surface, we need to know the evaluation order of the layers or shaders, or in what order they are "stacked." The ordinal string defines this order.
 
