@@ -8,10 +8,10 @@ This document describes the LWO2 file format for 3D objects used by LightWave®.
 
 -   [Introduction](#introduction)
 -   [Data Types](#data-types)
--   [Chunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_file)
--   [Envelope Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)
--   [Clip Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_clip)
--   [Surface Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_surf)
+-   [Chunks](#chunks)
+-   [Envelope Subchunks](#envelope-subchunks)
+-   [Clip Subchunks](#clip-subchunks)
+-   [Surface Subchunks](#surface-subchunks)
     -   [Basic Surface Parameters](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_base)
     -   [Surface Blocks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_blok)
         -   [Ordinal Strings](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_Ord)
@@ -21,7 +21,7 @@ This document describes the LWO2 file format for 3D objects used by LightWave®.
         -   [Procedurals](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_proc)
         -   [Gradients](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_grad)
         -   [Shaders](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_shdr)
--   [Chunk Index](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_indx)
+-   [Chunk Index](#chunk-index)
 
 ## Introduction
 
@@ -38,7 +38,7 @@ The atomic, or lowest-level, types used in object files are listed below. All of
 _ID Tag_
 
 **ID4**  
-    An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-case printable characters. These tags are used to identify the data that follows.  FORM,  SURF,  POLS, and  LWO2  are all examples of ID tags. ID tags can be interpreted as unsigned integers for comparison purposes.
+An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-case printable characters. These tags are used to identify the data that follows.  FORM,  SURF,  POLS, and  LWO2  are all examples of ID tags. ID tags can be interpreted as unsigned integers for comparison purposes.
 
 _Signed Integer_
 
@@ -49,14 +49,12 @@ _Unsigned Integer_
 **U1, U2, U4**  
 Integers can be signed or unsigned and 1, 2 or 4 bytes in length. Signed integers are two's complement.
 
-_  
-Float_
+_Float_
 
 **F4**  
 4-byte IEEE floating-point values.
 
-_  
-String_
+_String_
 
 **S0**  
 Names or other character strings are written as a series of ASCII character values followed by a zero (or null) byte. If the length of the string including the null terminating byte is odd, an extra null is added so that the data that follows will begin on an even byte boundary.
@@ -68,37 +66,32 @@ _Variable-length Index_
 **VX ::= index[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I)  | (index + 0xFF000000)[[U4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I)**  
 This is an index into an array of items (points or polygons), or a collection of items each uniquely identified by an integer (clips or envelopes). A VX is written as a variable length 2- or 4-byte element. If the index value is less than 65,280 (0xFF00), then the index is written as an unsigned two-byte integer. Otherwise the index is written as an unsigned four byte integer with bits 24-31 set. When reading an index, if the first byte encountered is 255 (0xFF), then the four-byte form is being used and the first byte should be discarded or masked out.
 
-_  
-Color_
+_Color_
 
 **COL12 ::= red[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), green[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), blue[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
 A color is written as a triple of floats representing the levels of red, green and blue. The nominal level range is [0.0, 1.0], but values outside this range are also possible.
 
-_  
-Coordinate_
+_Coordinate_
 
 **VEC12 ::= X[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), Y[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), Z[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
 3D coordinates are written as an XYZ vector in floating point format. The values are distances along the X, Y, and Z axes.
 
-_  
-Percentage_
+_Percentage_
 
 **FP4 ::= fraction[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
 Percentages are written as floats, with 1.0 representing 100%.
 
-_  
-Angle_
+_Angle_
 
 **ANG4 ::= radians[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
 Angles are specified as floating point values in radians.
 
-_  
-Filename_
+_Filename_
 
 **FNAM0 ::= name[[S0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_S0)**  
 Filenames are written as strings in a platform-neutral format. For absolute (fully qualified) paths, the first node represents a disk or similar storage device, and its name is separated from the rest of the path by a colon. Other nodes in the path are separated by forward slashes.  disk:path/file  is an absolute path, and  path/subpath/file  is a relative path.
 
-**Chunks**
+## Chunks
 
 The object file format is derived from the metaformat for binary files described in "[EA IFF 85 Standard for Interchange Format Files](http://static.lightwave3d.com/sdk/11-6/html/filefmts/eaiff85.html)."  The basic structural element  in an IFF file is the  _chunk_. A chunk consists of an ID tag, a size, and  _size_  bytes of data. If the size is odd, the chunk is followed by a 0 pad byte, so that the next chunk begins on an even byte boundary. (The pad byte isn't counted in the size.)
 
@@ -294,7 +287,7 @@ _Thumbnail Icon Image_
 
 An iconic or thumbnail image for the object which can be used when viewing the file in a browser. Currently the only suported  encoding  is 0, meaning uncompressed RGB byte triples. The  width  is the number of pixels in each row of the image, and the height (number of rows) is  (chunkSize - 4)/width. This chunk is optional.
 
-**Envelope Subchunks**
+## Envelope Subchunks
 
 The  [ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ENVL)  chunk contains a series of subchunks describing the keyframes, intervals and global attributes of a single envelope. Note that the  PRE,  KEY  and  TCB  IDs each include a trailing space when written in the file.
 
@@ -386,7 +379,7 @@ An optional name for the envelope. LightWave® itself ignores the names of surfa
 
 The source code in the  [sample/envelope](http://static.lightwave3d.com/sdk/11-6/sample/Layout/ChannelFilter/envelope/)  directory of the LightWave® plug-in SDK demonstrates interpolation and extrapolation of envelopes and shows how the contents of the  SPAN  subchunks define TCB, Bezier and Hermite curves.
 
-**Clip Subchunks**
+## Clip Subchunks
 
 The  [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  chunk contains a series of subchunks describing a single, possibly time-varying image. The first subchunk has to be one of the source chunks:  STIL,  ISEQ,  ANIM,  XREF  or  STCC.
 
@@ -508,7 +501,7 @@ _Plug-in Pixel Filters_
 
 Pixel filters may also be used as clip modifiers, and they are stored and used in a way that is exactly like image filters.
 
-**Surface Sub-chunks**
+## Surface Subchunks
 
 The subchunks found in  [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  chunks can be divided into two types. Basic surface parameters are stored in simple subchunks with no nested subchunks, while texture and shader data is stored in surface blocks containing nested subchunks.
 
@@ -1012,7 +1005,7 @@ _Shader Algorithm_
 
 Just like a procedural texture layer, a shader is defined by an algorithm name (often a plug-in), followed by data owned by the shader.
 
-**Chunk Index**
+## Chunk Index
 
 > [AAST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_AAST)  Image Map Antialiasing Strength  
 > [ADTR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_ADTR)  Surface Additive Transparency  
