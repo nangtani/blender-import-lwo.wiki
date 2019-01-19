@@ -1,3 +1,4 @@
+http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html
 
 ### Object Files
 
@@ -6,7 +7,7 @@ November 9, 2001
 This document describes the LWO2 file format for 3D objects used by LightWave®. The LWO2 format is new for LightWave® 6.0. Also see the  [Object File Examples](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2ex/lwo2ex.html)  supplement.
 
 -   [Introduction](#introduction)
--   [Data Types](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_type)
+-   [Data Types](#data-types)
 -   [Chunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_file)
 -   [Envelope Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)
 -   [Clip Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_clip)
@@ -22,10 +23,7 @@ This document describes the LWO2 file format for 3D objects used by LightWave®.
         -   [Shaders](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_shdr)
 -   [Chunk Index](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_indx)
 
-# Introduction
-## Introduction2
-### Introduction3
-#### Introduction3
+## Introduction
 
 The data in LightWave 3D® object files comprise the points, polygons and surfaces that describe the geometry and appearance of an object. "Polygons" here means any of several geometric elements (faces, curves or patches, for example) defined by an ordered list of points, and "surfaces" refers to the collection of attributes, sometimes called materials, that define the visual surface properties of polygons.
 
@@ -33,7 +31,7 @@ Object files can contain multiple layers, or parts, and each part can be a singl
 
 This document outlines the object file format and provides a detailed reference for each of the components. The component descriptions include both a regular expression defining the syntax and a discussion of the contents. See also the  [Examples](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2ex/lwo2ex.html)  supplement, a more conversational introduction to the format that includes annotated listings of file contents as well as several sample files.
 
-**Data Types**
+## Data Types
 
 The atomic, or lowest-level, types used in object files are listed below. All of these are written in a byte order variously called big-endian, Motorola, or network order, with the most significant byte written first. The shorthand names (**I2**,  **F4**, etc.) will be used throughout this document.
 
