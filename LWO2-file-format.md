@@ -49,12 +49,12 @@ _Unsigned Integer_
 **U1, U2, U4**  
 Integers can be signed or unsigned and 1, 2 or 4 bytes in length. Signed integers are two's complement.
 
-_Float_
+##### _Float_
 
 **F4**  
 4-byte IEEE floating-point values.
 
-_String_
+##### _String_
 
 **S0**  
 Names or other character strings are written as a series of ASCII character values followed by a zero (or null) byte. If the length of the string including the null terminating byte is odd, an extra null is added so that the data that follows will begin on an even byte boundary.
@@ -68,22 +68,22 @@ This is an index into an array of items (points or polygons), or a collection of
 
 _Color_
 
-**COL12 ::= red[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), green[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), blue[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
+**COL12 ::= red[[F4]](#float), green[[F4]](#float), blue[[F4]](#float)**  
 A color is written as a triple of floats representing the levels of red, green and blue. The nominal level range is [0.0, 1.0], but values outside this range are also possible.
 
 _Coordinate_
 
-**VEC12 ::= X[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), Y[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), Z[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
+**VEC12 ::= X[[F4]](#float), Y[[F4]](#float), Z[[F4]](#float)**  
 3D coordinates are written as an XYZ vector in floating point format. The values are distances along the X, Y, and Z axes.
 
 ##### _Percentage_
 
-**FP4 ::= fraction[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
+**FP4 ::= fraction[[F4]](#float)**  
 Percentages are written as floats, with 1.0 representing 100%.
 
 _Angle_
 
-**ANG4 ::= radians[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)**  
+**ANG4 ::= radians[[F4]](#float)**  
 Angles are specified as floating point values in radians.
 
 _Filename_
@@ -128,7 +128,7 @@ The LightWave® coordinate system is left-handed, with +X to the right or east, 
 _Vertex Mapping_
 
 **VMAP { type[[ID4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ID4), dimension[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), name[[S0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_S0),  
-( vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), value[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)  # dimension )* }**
+( vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), value[[F4]](#float)  # dimension )* }**
 
 Associates a set of floating-point vectors with a set of points.  VMAPs begin with a type, a dimension (vector length) and a name. These are followed by a list of vertex/vector pairs. The vertex is given as an index into the most recent  [PNTS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PNTS)  chunk, in  [VX](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  format. The vector contains  dimension  floating-point values. There can be any number of these chunks, but they should all have different types or names.
 
@@ -223,7 +223,7 @@ The polygon is identified by an index into the previous  [POLS](http://static.li
 _Discontinuous Vertex Mapping_
 
 **VMAD { type[[ID4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ID4), dimension[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), name[[S0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_S0),  
-( vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), poly[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), value[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)  # dimension )* }**
+( vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), poly[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), value[[F4]](#float)  # dimension )* }**
 
 (Introduced with LightWave® 6.5.) Associates a set of floating-point vectors with the vertices of specific polygons.  VMADs are similar to  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)s, but they assign vectors to polygon vertices rather than points. For a given mapping, a  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  always assigns only one vector to a point, while a  VMAD  can assign as many vectors to a point as there are polygons sharing the point.
 
@@ -355,13 +355,13 @@ The post-behavior determines the signal value for times after the last key. The 
 
 _Keyframe Time and Value_
 
-**KEY { time[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), value[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)  }**
+**KEY { time[[F4]](#float), value[[F4]](#float)  }**
 
 The value of the envelope at the specified time in seconds. The signal value between keyframes is interpolated. The time of a keyframe isn't restricted to integer frames.
 
 _Interval Interpolation_
 
-**SPAN { type[[ID4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ID4), parameters[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4)  * }**
+**SPAN { type[[ID4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ID4), parameters[[F4]](#float)  * }**
 
 Defines the interpolation between the most recent  KEY  chunk and the  KEY  immediately before it in time. The  type  identifies the interpolation algorithm and can be  STEP,  LINE,  TCB  (Kochanek-Bartels),  HERM  (Hermite),  BEZI  (1D Bezier) or  BEZ2  (2D Bezier). Different parameters are stored for each of these.
 
@@ -479,7 +479,7 @@ with values shifted into the [0, 1] interval when necessary. The levels between 
 
 _Gamma Correction_
 
-**GAMM { gamma[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**GAMM { gamma[[F4]](#float), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 Gamma correction alters the distribution of light and dark in an image by raising the RGB levels to a small power. By convention, the gamma is stored as the inverse of this power. A gamma of 0.0 forces all RGB levels to 0.0. The default is 1.0.
 
@@ -595,7 +595,7 @@ The amount of blurring of reflections. The default is zero.
 
 _Refractive Index_
 
-**RIND { refractive-index[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**RIND { refractive-index[[F4]](#float), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The surface's index of refraction. This is used to bend refraction rays when raytraced refraction is enabled in the scene. The value is the ratio of the speed of light in a vacuum to the speed of light in the material (always >= 1.0 in the real world). The default is 1.0.
 
@@ -637,7 +637,7 @@ Additive transparency is a simple rendering trick that works independently of th
 
 _Glow Effect_
 
-**GLOW { type[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), intensity[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), intensity-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), size[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), size-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**GLOW { type[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), intensity[[F4]](#float), intensity-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), size[[F4]](#float), size-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
 The glow effect causes a surface to spread and affect neighboring areas of the image. The type can be 0 for Hastings glow, and 1 for image convolution. The size and intensity define how large and how strong the effect is.
 
@@ -645,7 +645,7 @@ You may also encounter glow information written in a  GVAL  subchunk containing 
 
 _Render Outlines_
 
-**LINE { flags[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), ( size[[F4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_F4), size-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), ( color[[COL12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_COL12), color-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  )? )? }**
+**LINE { flags[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), ( size[[F4]](#float), size-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), ( color[[COL12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_COL12), color-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  )? )? }**
 
 The line effect draws the surface as a wireframe of the polygon edges. Currently the only flag defined is an enable switch in the low bit. The size is the thickness of the lines in pixels, and the color, if not given, is the base color of the surface. Note that you may encounter  LINE  subchunks with no color information (these will have a subchunk length of 8 bytes) and possibly without size information (subchunk length 2).
 
