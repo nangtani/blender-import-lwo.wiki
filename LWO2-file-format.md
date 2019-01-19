@@ -961,17 +961,17 @@ Texture blocks of type  GRAD  are gradient textures that modify a surface channe
 
 The input parameter. Possible values include
 
-> "Previous Layer"  
-> "Bump"  
-> "Slope"  
-> "Incidence Angle"  
-> "Light Incidence"  
-> "Distance to Camera"  
-> "Distance to Object"  
-> "X Distance to Object"  
-> "Y Distance to Object"  
-> "Z Distance to Object"  
-> "Weight Map"
+- "Previous Layer"  
+- "Bump"  
+- "Slope"  
+- "Incidence Angle"  
+- "Light Incidence"  
+- "Distance to Camera"  
+- "Distance to Object"  
+- "X Distance to Object"  
+- "Y Distance to Object"  
+- "Z Distance to Object"  
+- "Weight Map"
 
 ##### _Item Name_
 
