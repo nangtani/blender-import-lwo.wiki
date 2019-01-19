@@ -38,10 +38,9 @@ The atomic, or lowest-level, types used in object files are listed below. All of
 _ID Tag_
 
 **ID4**  
-An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-case printable characters. These tags are used to identify the data that follows.  FORM,  SURF,  POLS, and  LWO2  are all examples of ID tags. ID tags can be interpreted as unsigned integers for comparison purposes.
+....An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-case printable characters. These tags are used to identify the data that follows.  FORM,  SURF,  POLS, and  LWO2  are all examples of ID tags. ID tags can be interpreted as unsigned integers for comparison purposes.
 
-_  
-Signed Integer_
+_Signed Integer_
 
 **I1, I2, I4**
 
