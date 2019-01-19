@@ -37,7 +37,7 @@ The atomic, or lowest-level, types used in object files are listed below. All of
 
 _ID Tag_
 
-**ID4**  
+ID4**  
 An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-case printable characters. These tags are used to identify the data that follows.  FORM,  SURF,  POLS, and  LWO2  are all examples of ID tags. ID tags can be interpreted as unsigned integers for comparison purposes.
 
 _Signed Integer_
@@ -893,7 +893,7 @@ _UV Vertex Map_
 
 For UV projection, which depends on texture coordinates at each vertex, this selects the name of the  TXUV  [vertex map](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  that contains those coordinates.
 
-_Antialiasing Strength_
+##### _Antialiasing Strength_
 
 **AAST { flags[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_I), antialising-strength[[FP4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FP4)  }**
 
@@ -1007,7 +1007,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 
 ## Chunk Index
 
-> [AAST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_AAST)  Image Map Antialiasing Strength  
+> [AAST](#antialiasing-strength)  Image Map Antialiasing Strength  
 > [ADTR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_ADTR)  Surface Additive Transparency  
 > [ALPH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_ALPH)  Surface Alpha Mode  
 > [ANIM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_ANIM)  Clip Animation  
