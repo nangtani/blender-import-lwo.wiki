@@ -250,12 +250,13 @@ VMADs need not be associated with a  [VMAP]((#uv-vertex-map)). They can also be 
 Describes special properties of VMAPs.  
 The UV subdivision type ids are:  
 
->0 - linear  
+```
+0 - linear  
 1 - subpatch  
 2 - subpatch linear corners  
 3 - subpatch linear edges  
 4 - subpatch disco edges
-
+```
 ##### _Envelope Definition_
 
 > [ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)  { index[[VX]]((#variable-length-index)), attributes[[SUB-CHUNK]]((#chunks))  * }
@@ -302,9 +303,9 @@ An iconic or thumbnail image for the object which can be used when viewing the f
 
 The  [ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ENVL)  chunk contains a series of subchunks describing the keyframes, intervals and global attributes of a single envelope. Note that the  PRE,  KEY  and  TCB  IDs each include a trailing space when written in the file.
 
-_Envelope Type_
+##### _Envelope Type_
 
-**TYPE { user-format[[U1]](#unsigned-integer), type[[U1]](#unsigned-integer)  }**
+> TYPE { user-format[[U1]](#unsigned-integer), type[[U1]](#unsigned-integer)  }
 
 The type subchunk records the format in which the envelope is displayed to the user and a type code that identifies the components of certain predefined envelope triples. The user format has no effect on the actual values, only the way they're presented in LightWave®'s interface.
 
@@ -328,9 +329,9 @@ The predefined envelope types include the following.
 > 
 > **0D, 0E, 0F**  - Falloff: X, Y, Z
 
-_Pre-Behavior_
+##### _Pre-Behavior_
 
-**PRE { type[[U2]](#unsigned-integer)  }**
+> PRE { type[[U2]](#unsigned-integer)  }
 
 The pre-behavior for an envelope defines the signal value for times before the first key. The type code selects one of several predefined behaviors.
 
@@ -358,33 +359,33 @@ The pre-behavior for an envelope defines the signal value for times before the f
 > 
 > Linearly extrapolates the value based on the tangent at the nearest key.
 
-_Post-Behavior_
+##### _Post-Behavior_
 
-**POST { type[[U2]](#unsigned-integer)  }**
+> POST { type[[U2]](#unsigned-integer)  }
 
 The post-behavior determines the signal value for times after the last key. The type codes are the same as for pre-behaviors.
 
-_Keyframe Time and Value_
+##### _Keyframe Time and Value_
 
-**KEY { time[[F4]](#float), value[[F4]](#float)  }**
+> KEY { time[[F4]](#float), value[[F4]](#float)  }
 
 The value of the envelope at the specified time in seconds. The signal value between keyframes is interpolated. The time of a keyframe isn't restricted to integer frames.
 
-_Interval Interpolation_
+##### _Interval Interpolation_
 
-**SPAN { type[[ID4]](#id-tag), parameters[[F4]](#float)  * }**
+> SPAN { type[[ID4]](#id-tag), parameters[[F4]](#float)  * }
 
 Defines the interpolation between the most recent  KEY  chunk and the  KEY  immediately before it in time. The  type  identifies the interpolation algorithm and can be  STEP,  LINE,  TCB  (Kochanek-Bartels),  HERM  (Hermite),  BEZI  (1D Bezier) or  BEZ2  (2D Bezier). Different parameters are stored for each of these.
 
-_Plug-in Channel Modifiers_
+##### _Plug-in Channel Modifiers_
 
-**CHAN { server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }**
+> CHAN { server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }
 
 [Channel modifiers](http://static.lightwave3d.com/sdk/11-6/html/classes/channel.html)  can be associated with an envelope. Each channel chunk contains the name of the plug-in and some flag bits. Only the first flag bit is defined; if set, the plug-in is disabled. The data that follows this, if any, is owned by the plug-in.
 
-_Channel Name_
+##### _Channel Name_
 
-**NAME { channel-name[[S0]](#string)  }**
+> NAME { channel-name[[S0]](#string)  }
 
 An optional name for the envelope. LightWave® itself ignores the names of surface envelopes, but plug-ins can browse the envelope database by name.
 
@@ -394,91 +395,91 @@ The source code in the  [sample/envelope](http://static.lightwave3d.com/sdk/11-6
 
 The  [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  chunk contains a series of subchunks describing a single, possibly time-varying image. The first subchunk has to be one of the source chunks:  STIL,  ISEQ,  ANIM,  XREF  or  STCC.
 
-_Still Image_
+##### _Still Image_
 
-**STIL { name[[FNAM0]]((#filename))  }**
+> STIL { name[[FNAM0]]((#filename))  }
 
 The source is a single still image referenced by a filename in neutral path format.
 
-_Image Sequence_
+##### _Image Sequence_
 
-**ISEQ { num-digits[[U1]](#unsigned-integer), flags[[U1]](#unsigned-integer), offset[[I2]](#signed-integer), reserved[[U2]](#unsigned-integer), start[[I2]](#signed-integer), end[[I2]](#signed-integer), prefix[[FNAM0]]((#filename)), suffix[[S0]](#string)  }**
+> ISEQ { num-digits[[U1]](#unsigned-integer), flags[[U1]](#unsigned-integer), offset[[I2]](#signed-integer), reserved[[U2]](#unsigned-integer), start[[I2]](#signed-integer), end[[I2]](#signed-integer), prefix[[FNAM0]]((#filename)), suffix[[S0]](#string)  }
 
 The source is a numbered sequence of still image files. Each filename contains a fixed number of decimal digits that specify a frame number, along with a prefix (the part before the frame number, which includes the path) and a suffix (the part after the number, typically a PC-style extension that identifies the file format). The prefix and suffix are the same for all files in the sequence.
 
 The flags include bits for looping and interlace. The offset is added to the current frame number to obtain the digits of the filename for the current frame. The start and end values define the range of frames in the sequence.
 
-_Plug-in Animation_
+##### _Plug-in Animation_
 
-**ANIM { filename[[FNAM0]]((#filename)), server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }**
+> ANIM { filename[[FNAM0]]((#filename)), server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }
 
 This chunk indicates that the source imagery comes from a plug-in animation loader. The loader is defined by the server name, a flags value, and the server's data.
 
-_Reference (Clone)_
+##### _Reference (Clone)_
 
-**XREF { index[[U4]](#unsigned-integer), string[[S0]](#string)  }**
+> XREF { index[[U4]](#unsigned-integer), string[[S0]](#string)  
 
 The source is a copy, or instance, of another clip, given by the index. The string is a unique name for this instance of the clip.
 
-_Color-cycling Still_
+##### _Color-cycling Still_
 
-**STCC { lo[[I2]](#signed-integer), hi[[I2]](#signed-integer), name[[FNAM0]]((#filename))  }**
+> STCC { lo[[I2]](#signed-integer), hi[[I2]](#signed-integer), name[[FNAM0]]((#filename))  
 
 A still image with color-cycling is a source defined by a neutral-format name and cycling parameters.  lo  and  hi  are indexes into the image's color table. Within this range, the color table entries are shifted over time to cycle the colors in the image. If  lois less than  hi, the colors cycle forward, and if  hi  is less than  lo, they go backwards.
 
 Except for the  TIME  subchunk, the subchunks after the source subchunk modify the source image and are applied as filters layered on top of the source image.
 
-_Time_
+##### _Time_
 
-**TIME { start-time[[FP4]](#percentage), duration[[FP4]](#percentage), frame-rate[[FP4]](#percentage)  }**
+> TIME { start-time[[FP4]](#percentage), duration[[FP4]](#percentage), frame-rate[[FP4]](#percentage)  }
 
 Defines source times for an animated clip.
 
-_Color Space RGB_
+##### _Color Space RGB_
 
-**CLRS { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]]((#filename))  }**
+> CLRS { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]]((#filename))  }
 
 Contains the color space of the texture. If the flag is 0, then the color space is contained in the following 2 bytes. That color space is defined by the LWCOLORSPACE enum. If the flag is set to 1, then the file name of the color space is save as a local string.
 
-_Color Space Alpha_
+##### _Color Space Alpha_
 
-**CLRA { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]]((#filename))  }**
+> CLRA { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]]((#filename))  }
 
 Contains the color space of the texture alpha. If the flag is 0, then the color space is contained in the following 2 bytes. That color space is defined by the LWCOLORSPACE enum. If the flag is set to 1, then the file name of the color space is save as a local string.
 
-_Image Filtering_
+##### _Image Filtering_
 
-**FILT { flags[[U2]](#signed-integer4)  }**
+> FILT { flags[[U2]](#signed-integer4)  }
 
 Contains the index to the current image filtering.
 
-_Image Dithering_
+##### _Image Dithering_
 
-**DITH { flags[[U2]](#signed-integer4)  }**
+> DITH { flags[[U2]](#signed-integer4)  }
 
 Contains the index to the current image dithering.
 
-_Contrast_
+##### _Contrast_
 
-**CONT { contrast-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> CONT { contrast-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 RGB levels are altered in proportion to their distance from 0.5. Positive deltas move the levels toward one of the extremes (0.0 or 1.0), while negative deltas move them toward 0.5. The default is 0.
 
-_Brightness_
+##### _Brightness_
 
-**BRIT { brightness-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> BRIT { brightness-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 The delta is added to the RGB levels. The default is 0.
 
-_Saturation_
+##### _Saturation_
 
-**SATR { saturation-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> SATR { saturation-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 The saturation of an RGB color is defined as  (max - min)/max, where  max  and  min  are the maximum and minimum of the three RGB levels. This is a measure of the intensity or purity of a color. Positive deltas turn up the saturation by increasing the  maxcomponent and decreasing the  min  one, and negative deltas have the opposite effect. The default is 0.
 
-_Hue_
+##### _Hue_
 
-**HUE { hue-rotation[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> HUE { hue-rotation[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 The hue of an RGB color is an angle defined as
 
@@ -488,27 +489,27 @@ The hue of an RGB color is an angle defined as
 
 with values shifted into the [0, 1] interval when necessary. The levels between 0 and 1 correspond to angles between 0 and 360 degrees. The hue delta rotates the hue. The default is 0.
 
-_Gamma Correction_
+##### _Gamma Correction_
 
-**GAMM { gamma[[F4]](#float), envelope[[VX]]((#variable-length-index))  }**
+> GAMM { gamma[[F4]](#float), envelope[[VX]]((#variable-length-index))  }
 
 Gamma correction alters the distribution of light and dark in an image by raising the RGB levels to a small power. By convention, the gamma is stored as the inverse of this power. A gamma of 0.0 forces all RGB levels to 0.0. The default is 1.0.
 
-_Negative_
+##### _Negative_
 
-**NEGA { enable[[U2]](#unsigned-integer)  }**
+> NEGA { enable[[U2]](#unsigned-integer)  }
 
 If non-zero, the RGB values are inverted, (1.0 - r, 1.0 - g, 1.0 - b), to form a negative of the image.
 
-_Plug-in Image Filters_
+##### _Plug-in Image Filters_
 
-**IFLT { server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }**
+> IFLT { server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }
 
 Plug-in image filters can be used to pre-filter an image before rendering. The filter has to be able to exist outside of the special environment of rendering in order to work here (it can't depend on functions or data that are only available during rendering). Filters are given by a server name, an enable flag, and data bytes that belong to the plug-in.
 
-_Plug-in Pixel Filters_
+##### _Plug-in Pixel Filters_
 
-**PFLT { server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }**
+> PFLT { server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }
 
 Pixel filters may also be used as clip modifiers, and they are stored and used in a way that is exactly like image filters.
 
@@ -520,51 +521,51 @@ The subchunks found in  [SURF](http://static.lightwave3d.com/sdk/11-6/html/filef
 
 The following surface subchunks define the base characteristics of a surface. These are the "start" values for the surface, prior to texturing and plug-in shading, and correspond to the options on the main window of the LightWave® Surface Editor. Even if textures and shaders completely obscure the base appearance of the surface in final rendering, these settings are still used for previewing and real-time rendering.
 
-_Base Color_
+##### _Base Color_
 
-**COLR { base-color[[COL12]]((#color)), envelope[[VX]]((#variable-length-index))  }**
+> COLR { base-color[[COL12]]((#color)), envelope[[VX]]((#variable-length-index))  }
 
 The base color of the surface, which is the color that lies under all the other texturing attributes.
 
-_Base Shading Values_
+##### _Base Shading Values_
 
-**DIFF, LUMI, SPEC, REFL, TRAN, TRNL { intensity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> DIFF, LUMI, SPEC, REFL, TRAN, TRNL { intensity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 The base level of the surface's diffuse, luminosity, specular, reflection, transparency, or translucency settings. Except for diffuse, if any of these subchunks is absent for a surface, a value of zero is assumed. The default diffuse value is 1.0.
 
-_Specular Glossiness_
+##### _Specular Glossiness_
 
-**GLOS { glossiness[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> GLOS { glossiness[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 Glossiness controls the falloff of specular highlights. The intensity of a specular highlight is calculated as cos_n_  _a_, where  _a_  is the angle between the reflection and view vectors. The power  _n_  is the specular exponent. The  GLOS  chunk stores a glossiness  _g_  as a floating point fraction related to  _n_  by:  _n_  = 2(10_g_  + 2). A glossiness of 20% (0.2) gives a specular exponent of 24, or 16, equivalent to the "Low" glossiness preset in versions of LightWave® prior to 6.0. Likewise 40% is 64 or "Medium," 60% is 256 or "High," and 80% is 1024 or "Maximum." The  GLOS  subchunk is only meaningful when the specularity in  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/s_Shad)  is non-zero. If  GLOS  is missing, a value of 40% is assumed.
 
-_Diffuse Sharpness_
+##### _Diffuse Sharpness_
 
-**SHRP { sharpness[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> SHRP { sharpness[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 Diffuse sharpness models non-Lambertian surfaces. The sharpness refers to the transition from lit to unlit portions of the surface, where the difference in diffuse shading is most obvious. For a sharpness of 0.0, diffuse shading of a sphere produces a linear gradient. A sharpness of 50% (0.5) corresponds to the fixed "Sharp Terminator" switch in versions of LightWave® prior to 6.0. It produces planet-like shading on a sphere, with a brightly lit day side and a rapid falloff near the day/night line (the terminator). 100% sharpness is more like the Moon, with no falloff until just before the terminator.
 
-_Bump Intensity_
+##### _Bump Intensity_
 
-**BUMP { strength[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> BUMP { strength[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 Bump strength scales the height of the bumps in the gradient calculation. Higher values have the effect of increasing the contrast of the bump shading. The default value is 1.0.
 
-_Polygon Sidedness_
+##### _Polygon Sidedness_
 
-**SIDE { sidedness[U2] }**
+> SIDE { sidedness[U2](#unsigned-integer) }
 
 The sidedness of a polygon can be 1 for front-only, or 3 for front and back. If missing, single-sided polygons are assumed.
 
-_Max Smoothing Angle_
+##### _Max Smoothing Angle_
 
-**SMAN { max-smoothing-angle[[ANG4]]((#angle))  }**
+> SMAN { max-smoothing-angle[[ANG4]]((#angle))  }
 
 The maximum angle between adjacent polygons that will be smooth shaded. Shading across edges at higher angles won't be interpolated (the polygons will appear to meet at a sharp seam). If this chunk is missing, or if the value is <= 0, then the polygons are not smoothed.
 
-_Reflection Options_
+##### _Reflection Options_
 
-**RFOP { reflection-options[[U2]](#unsigned-integer)  }**
+> RFOP { reflection-options[[U2]](#unsigned-integer)  }
 
 Reflection options is a numeric code that describes how reflections are handled for this surface and is only meaningful if the reflectivity in  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  is non-zero.
 
@@ -586,83 +587,83 @@ Reflection options is a numeric code that describes how reflections are handled 
 
 If there is no  RFOP  subchunk, a value of 0 is assumed.
 
-_Reflection Map Image_
+##### _Reflection Map Image_
 
-**RIMG { image[[VX]]((#variable-length-index))  }**
+> RIMG { image[[VX]]((#variable-length-index))  }
 
 A surface reflects this image as if it were spherically wrapped around the scene. The  RIMG  is only used if the reflection options in  [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP)  are set to use an image and the reflectivity of the surface in  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  is non-zero. The image is the index of a  [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  chunk, or zero to indicate no image.
 
-_Reflection Map Image Seam Angle_
+##### _Reflection Map Image Seam Angle_
 
-**RSAN { seam-angle[[ANG4]]((#angle)), envelope[[VX]]((#variable-length-index))  }**
+> RSAN { seam-angle[[ANG4]]((#angle)), envelope[[VX]]((#variable-length-index))  }
 
 This angle is the heading angle of the reflection map seam. If missing, a value of zero is assumed.
 
-_Reflection Blurring_
+##### _Reflection Blurring_
 
-**RBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> RBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 The amount of blurring of reflections. The default is zero.
 
-_Refractive Index_
+##### _Refractive Index_
 
-**RIND { refractive-index[[F4]](#float), envelope[[VX]]((#variable-length-index))  }**
+> RIND { refractive-index[[F4]](#float), envelope[[VX]]((#variable-length-index))  }
 
 The surface's index of refraction. This is used to bend refraction rays when raytraced refraction is enabled in the scene. The value is the ratio of the speed of light in a vacuum to the speed of light in the material (always >= 1.0 in the real world). The default is 1.0.
 
-_Transparency Options_
+##### _Transparency Options_
 
-**TROP { transparency-options[[U2]](#unsigned-integer)  }**
+> TROP { transparency-options[[U2]](#unsigned-integer)  }
 
 The transparency options are the same as the reflection options in  [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP), but for refraction.
 
-_Refraction Map Image_
+##### _Refraction Map Image_
 
-**TIMG { image[[VX]]((#variable-length-index))  }**
+> TIMG { image[[VX]]((#variable-length-index))  }
 
 Like  [RIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIMG), but for refraction.
 
-_Refraction Blurring_
+##### _Refraction Blurring_
 
-**TBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> TBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 The amount of refraction blurring. The default is zero.
 
-_Color Highlights_
+##### _Color Highlights_
 
-**CLRH { color-highlights[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> CLRH { color-highlights[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 Specular highlights are ordinarily the color of the incident light. Color highlights models the behavior of dialectric and conducting materials, in which the color of the specular highlight tends to be closer to the color of the material. A higher color highlight value blends more of the surface color and less of the incident light color.
 
-_Color Filter_
+##### _Color Filter_
 
-**CLRF { color-filter[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> CLRF { color-filter[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 The color filter percentage determines the amount by which rays passing through a transparent surface are tinted by the color of the surface.
 
-_Additive Transparency_
+##### _Additive Transparency_
 
-**ADTR { additive[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> ADTR { additive[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 Additive transparency is a simple rendering trick that works independently of the mechanism associated with the  [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TRAN)  and related settings. The color of the surface is added to the color of the scene elements behind it in a proportion controlled by the additive value.
 
-_Glow Effect_
+##### _Glow Effect_
 
-**GLOW { type[[U2]](#unsigned-integer), intensity[[F4]](#float), intensity-envelope[[VX]]((#variable-length-index)), size[[F4]](#float), size-envelope[[VX]]((#variable-length-index))  }**
+> GLOW { type[[U2]](#unsigned-integer), intensity[[F4]](#float), intensity-envelope[[VX]]((#variable-length-index)), size[[F4]](#float), size-envelope[[VX]]((#variable-length-index))  }
 
 The glow effect causes a surface to spread and affect neighboring areas of the image. The type can be 0 for Hastings glow, and 1 for image convolution. The size and intensity define how large and how strong the effect is.
 
 You may also encounter glow information written in a  GVAL  subchunk containing only the intensity and its envelope (the subchunk length is 6).
 
-_Render Outlines_
+##### _Render Outlines_
 
-**LINE { flags[[U2]](#unsigned-integer), ( size[[F4]](#float), size-envelope[[VX]]((#variable-length-index)), ( color[[COL12]]((#color)), color-envelope[[VX]]((#variable-length-index))  )? )? }**
+> LINE { flags[[U2]](#unsigned-integer), ( size[[F4]](#float), size-envelope[[VX]]((#variable-length-index)), ( color[[COL12]]((#color)), color-envelope[[VX]]((#variable-length-index))  )? )? }
 
 The line effect draws the surface as a wireframe of the polygon edges. Currently the only flag defined is an enable switch in the low bit. The size is the thickness of the lines in pixels, and the color, if not given, is the base color of the surface. Note that you may encounter  LINE  subchunks with no color information (these will have a subchunk length of 8 bytes) and possibly without size information (subchunk length 2).
 
-_Alpha Mode_
+##### _Alpha Mode_
 
-**ALPH { mode[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_U2), value[[FP4]](#percentage)  }**
+> ALPH { mode[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_U2), value[[FP4]](#percentage)  }
 
 The alpha mode defines the alpha channel output options for the surface.
 
@@ -682,9 +683,9 @@ The alpha mode defines the alpha channel output options for the surface.
 > 
 > The alpha value comes from the shadow density.
 
-_Vertex Color Map_
+##### _Vertex Color Map_
 
-**VCOL { intensity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index)), vmap-type[[ID4]](#id-tag), name[[S0]](#string)  }**
+> VCOL { intensity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index)), vmap-type[[ID4]](#id-tag), name[[S0]](#string)  }
 
 The vertex color map subchunk identifies an  RGB  or  RGBA  [VMAP]((#uv-vertex-map))  that will be used to color the surface.
 
@@ -741,21 +742,21 @@ The ID of the header subchunk identifies the block type and can be one of the fo
 
 The header contains an ordinal string (described above) and subchunks that are common to all block types.
 
-_Channel_
+##### _Channel_
 
-**CHAN { texture-channel[[ID4]](#id-tag)  }**
+> CHAN { texture-channel[[ID4]](#id-tag)  }
 
 This is required in all texture layer blocks and can have a value of  [COLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_COLR),  [DIFF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [LUMI](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [GLOS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOS),  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [RIND](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIND),  [TRNL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad), or  [BUMP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_BUMP), The texture layer is applied to the corresponding surface attribute. If present in a shader block, this value is ignored.
 
-_Enable State_
+##### _Enable State_
 
-**ENAB { enable[[U2]](#unsigned-integer)  }**
+> ENAB { enable[[U2]](#unsigned-integer)  }
 
 True if the texture layer or shader should be evaluated during rendering. If  ENAB  is missing, the block is assumed to be enabled.
 
-_Opacity_
+##### _Opacity_
 
-**OPAC { type[[U2]](#unsigned-integer), opacity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> OPAC { type[[U2]](#unsigned-integer), opacity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 Opacity is valid only for texture layers. It specifies how opaque the layer is with respect to the layers before it (beneath it) on the same channel, or how the layer is combined with the previous layers. The types can be
 
@@ -770,9 +771,9 @@ Opacity is valid only for texture layers. It specifies how opaque the layer is w
 
 Alpha opacity uses the current layer as an alpha channel. The previous layers are visible where the current layer is white and transparent where the current layer is black. Texture Displacement distorts the underlying layers. If  OPAC  is missing, 100% Additive opacity is assumed.
 
-_Displacement Axis_
+##### _Displacement Axis_
 
-**AXIS { displacement-axis[[U2]](#unsigned-integer)  }**
+> AXIS { displacement-axis[[U2]](#unsigned-integer)  }
 
 For displacement mapping, defines the plane from which displacements will occur. The value is 0, 1 or 2 for the X, Y or Z axis.
 
@@ -784,21 +785,21 @@ Image map and procedural textures employ the  TMAP  subchunk to define the mappi
 
 The  TMAP  subchunk contains a set of attribute chunks which describe the different aspects of this mapping.
 
-_Position, Orientation and Size_
+##### _Position, Orientation and Size_
 
-**CNTR, SIZE, ROTA { vector[[VEC12]]((#coordinate)), envelope[[VX]]((#variable-length-index))  }**
+> CNTR, SIZE, ROTA { vector[[VEC12]]((#coordinate)), envelope[[VX]]((#variable-length-index))  }
 
 These subchunks each consist of a vector for the texture's size, center and rotation. The size and center are normal positional vectors in meters, and the rotation is a vector of heading, pitch and bank in radians. If missing, the center and rotation are assumed to be zero. The size should always be specified if it si to be used for any given mapping.
 
-_Reference Object_
+##### _Reference Object_
 
-**OREF { object-name[[S0]](#string)  }**
+> OREF { object-name[[S0]](#string)  }
 
 Specifies a reference object for the texture. The reference object is given by name, and the scene position, rotation and scale of the object are combined with the previous chunks to compute the texture mapping. If the object name is "(none)" or  OREF  is missing, no reference object is used.
 
-_Falloff_
+##### _Falloff_
 
-**FALL { type[[U2]](#unsigned-integer), vector[[VEC12]]((#coordinate)), envelope[[VX]]((#variable-length-index))  }**
+> FALL { type[[U2]](#unsigned-integer), vector[[VEC12]]((#coordinate)), envelope[[VX]]((#variable-length-index))  }
 
 Texture effects may fall off with distance from the texture center if this subchunk is present. The vector represents a rate per unit distance along each axis. The type can be
 
@@ -816,9 +817,9 @@ Texture effects may fall off with distance from the texture center if this subch
 > 
 > Falloff is linear only along the specified axis. The other two vector components are ignored.
 
-_Coordinate System_
+##### _Coordinate System_
 
-**CSYS { type[[U2]](#unsigned-integer)  }**
+> CSYS { type[[U2]](#unsigned-integer)  }
 
 The coordinate system can be 0 for object coordinates (the default if the chunk is missing) or 1 for world coordinates.
 
@@ -826,9 +827,9 @@ The coordinate system can be 0 for object coordinates (the default if the chunk 
 
 Texture blocks with a header type of  IMAP  are image maps. These use an image to modulate one of the surface channels. In addition to the basic parameters listed below, the block may also contain a  [TMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_TMAP)  chunk.
 
-_Projection Mode_
+##### _Projection Mode_
 
-**PROJ { projection-mode[[U2]](#unsigned-integer)  }**
+> PROJ { projection-mode[[U2]](#unsigned-integer)  }
 
 The projection defines how 2D coordinates in the image are transformed into 3D coordinates in the scene. In the following list of projections, image coordinates are called  _r_  (horizontal) and  _s_  (vertical).
 
@@ -856,21 +857,21 @@ The projection defines how 2D coordinates in the image are transformed into 3D c
 > 
 > _r_  and  _s_  map to points (_u_,  _v_) defined for the geometry using a vertex map (identified in the  BLOK's  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_VMAP)  subchunk).
 
-_Major Axis_
+##### _Major Axis_
 
-**AXIS { texture-axis[[U2]](#unsigned-integer)  }**
+> AXIS { texture-axis[[U2]](#unsigned-integer)  }
 
 The major axis used for planar, cylindrical and spherical projections. The value is 0, 1 or 2 for the X, Y or Z axis.
 
-_Image Map_
+##### _Image Map_
 
-**IMAG { texture-image[[VX]]((#variable-length-index))  }**
+> IMAG { texture-image[[VX]]((#variable-length-index))  }
 
 The  CLIP  index of the mapped image.
 
-_Image Wrap Options_
+##### _Image Wrap Options_
 
-**WRAP { width-wrap[[U2]](#unsigned-integer), height-wrap[[U2]](#unsigned-integer)  }**
+> WRAP { width-wrap[[U2]](#unsigned-integer), height-wrap[[U2]](#unsigned-integer)  }
 
 Specifies how the color of the texture is derived for areas outside the image.
 
@@ -892,9 +893,9 @@ Specifies how the color of the texture is derived for areas outside the image.
 
 If no wrap options are specified, 1 is assumed.
 
-_Image Wrap Amount_
+##### _Image Wrap Amount_
 
-**WRPW, WRPH { cycles[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> WRPW, WRPH { cycles[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 For cylindrical and spherical projections, these parameters control how many times the image repeats over each full interval.
 
@@ -906,25 +907,25 @@ For UV projection, which depends on texture coordinates at each vertex, this sel
 
 ##### _Antialiasing Strength_
 
-**AAST { flags[[U2]](#unsigned-integer), antialising-strength[[FP4]](#percentage)  }**
+> AAST { flags[[U2]](#unsigned-integer), antialising-strength[[FP4]](#percentage)  }
 
 The low bit of the flags word is an enable flag for texture antialiasing. The antialiasing strength is proportional to the width of the sample filter, so larger values sample a larger area of the image.
 
-_Pixel Blending_
+##### _Pixel Blending_
 
-**PIXB { flags[[U2]](#unsigned-integer)  }**
+> PIXB { flags[[U2]](#unsigned-integer)  }
 
 Pixel blending enlarges the sample filter when it would otherwise be smaller than a single image map pixel. If the low-order flag bit is set, then pixel blending is enabled.
 
-_Sticky Projection_
+##### _Sticky Projection_
 
-**STCK { on-off[[U2]](#unsigned-integer), time[[FP4]](#percentage)  }**
+> STCK { on-off[[U2]](#unsigned-integer), time[[FP4]](#percentage)  }
 
 The "sticky" or fixed projection time for front projection image maps. When on, front projections will be fixed at the given time.
 
-_Texture Amplitude_
+##### _Texture Amplitude_
 
-**TAMP { amplitude[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
+> TAMP { amplitude[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
 Appears in image texture layers applied to the bump channel. Texture amplitude scales the bump height derived from the pixel values. The default is 1.0.
 
@@ -932,21 +933,21 @@ Appears in image texture layers applied to the bump channel. Texture amplitude s
 
 Texture blocks of type  PROC  are procedural textures that modulate the value of a surface channel algorithmically.
 
-_Axis_
+##### _Axis_
 
-**AXIS { axis[[U2]](#unsigned-integer)  }**
+> AXIS { axis[[U2]](#unsigned-integer)  }
 
 If the procedural has an axis, it may be defined with this chunk using a value of 0, 1 or 2.
 
-_Basic Value_
+##### _Basic Value_
 
-**VALU { value[[FP4]](#percentage)  # (1, 3) }**
+> VALU { value[[FP4]](#percentage)  # (1, 3) }
 
 Procedurals are often modulations between the current channel value and another value, given here. This may be a scalar or a vector.
 
-_Algorithm and Parameters_
+##### _Algorithm and Parameters_
 
-**FUNC { algorithm-name[[S0]](#string), data[...] }**
+> FUNC { algorithm-name[[S0]](#string), data[...] }
 
 The  FUNC  subchunk names the procedural and stores its parameters. The name will often map to a plug-in name. The variable-length data following the name belongs to the procedural.
 
@@ -954,9 +955,9 @@ The  FUNC  subchunk names the procedural and stores its parameters. The name wil
 
 Texture blocks of type  GRAD  are gradient textures that modify a surface channel by mapping an input parameter through an arbitrary transfer function. Gradients are represented to the user as a line containing keys. Each key is a color, and the gradient function is an interpolation of the keys in RGB space. The input parameter selects a point on the line, and the output of the texture is the value of the gradient at that point.
 
-_Parameter Name_
+##### _Parameter Name_
 
-**PNAM { parameter[[S0]](#string)  }**
+> PNAM { parameter[[S0]](#string)  }
 
 The input parameter. Possible values include
 
@@ -972,33 +973,33 @@ The input parameter. Possible values include
 > "Z Distance to Object"  
 > "Weight Map"
 
-_Item Name_
+##### _Item Name_
 
-**INAM { item-name[[S0]](#string)  }**
+ > INAM { item-name[[S0]](#string)  }
 
 The name of a scene item. This is used when the input parameter is derived from a property of an item in the scene.
 
-_Gradient Range_
+##### _Gradient Range_
 
-**GRST, GREN { input-range[[FP4]](#percentage)  }**
+> GRST, GREN { input-range[[FP4]](#percentage)  }
 
 The start and end of the input range. These values only affect the display of the gradient in the user interface. They don't affect rendering.
 
-_Repeat Mode_
+##### _Repeat Mode_
 
-**GRPT { repeat-mode[[U2]](#unsigned-integer)  }**
+> GRPT { repeat-mode[[U2]](#unsigned-integer)  }
 
 The repeat mode. This is currently undefined.
 
-_Key Values_
+##### _Key Values_
 
-**FKEY { ( input[[FP4]](#percentage), output[[FP4]](#percentage)  # 4 )* }**
+> FKEY { ( input[[FP4]](#percentage), output[[FP4]](#percentage)  # 4 )* }
 
 The transfer function is defined by an array of keys, each with an input value and an RGBA output vector. Given an input value, the gradient can be evaluated by selecting the keys whose positions bracket the value and interpolating between their outputs. If the input value is lower than the first key or higher than the last key, the gradient value is the value of the closest key.
 
-_Key Parameters_
+##### _Key Parameters_
 
-**IKEY { interpolation[[U2]](#unsigned-integer)  * }**
+> IKEY { interpolation[[U2]](#unsigned-integer)  * }
 
 An array of integers defining the interpolation for the span preceding each key. Possible values include
 
@@ -1010,9 +1011,9 @@ An array of integers defining the interpolation for the span preceding each key.
 
 Shaders are  [BLOK](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_BLOK)  subchunks with a header type of  SHDR. They are applied to a surface after all basic channels and texture layers are evaluated, and in the order specified by the ordinal sequence. The only header chunk they support is  ENAB  and they need only one data chunk to describe them.
 
-_Shader Algorithm_
+##### _Shader Algorithm_
 
-**FUNC { algorithm-name[[S0]](#string), data[...] }**
+> FUNC { algorithm-name[[S0]](#string), data[...] }
 
 Just like a procedural texture layer, a shader is defined by an algorithm name (often a plug-in), followed by data owned by the shader.
 
