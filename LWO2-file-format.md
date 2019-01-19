@@ -92,6 +92,7 @@ Percentages are written as floats, with 1.0 representing 100%.
 ##### _Angle_
 
 > ANG4 ::= radians[[F4]](#float)
+
 Angles are specified as floating point values in radians.
 
 ##### _Filename_
@@ -175,7 +176,7 @@ Other widely used map types will almost certainly appear in the future.
 
 #####  _Polygon List_
 
-> POLS { type[[ID4]](#id-tag), ( numvert+flags[[U2]](#unsigned-integer), vert[[VX]]((#variable-length-index))  # numvert )* }
+> POLS { type[[ID4]](#id-tag), ( numvert+flags[[U2](#unsigned-integer)], vert[[VX](#variable-length-index)]  # numvert )* }
 
 A list of polygons for the current layer. Possible polygon types include:
 
