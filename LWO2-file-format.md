@@ -37,29 +37,29 @@ The atomic, or lowest-level, types used in object files are listed below. All of
 
 ##### _ID Tag_
 
-`ID4` 
+> ID4
 
 An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-case printable characters. These tags are used to identify the data that follows.  FORM,  SURF,  POLS, and  LWO2  are all examples of ID tags. ID tags can be interpreted as unsigned integers for comparison purposes.
 
 ##### _Signed Integer_
 
-`I1, I2, I4`
+> I1, I2, I4
 
 ##### _Unsigned Integer_
 
-`U1, U2, U4` 
+> U1, U2, U4
 
 Integers can be signed or unsigned and 1, 2 or 4 bytes in length. Signed integers are two's complement.
 
 ##### _Float_
 
-`F4`
+> F4
 
 4-byte IEEE floating-point values.
 
 ##### _String_
 
-`S0` 
+> S0
 
 Names or other character strings are written as a series of ASCII character values followed by a zero (or null) byte. If the length of the string including the null terminating byte is odd, an extra null is added so that the data that follows will begin on an even byte boundary.
 
@@ -67,43 +67,44 @@ Several useful composite datatypes are built from these fundamental types.
 
 ##### _Variable-length Index_
 
-`VX ::= index[[U2]](#unsigned-integer)  | (index + 0xFF000000)[[U4]](#unsigned-integer)`
+> VX ::= index[[U2]](#unsigned-integer)  | (index + 0xFF000000)[[U4]](#unsigned-integer)
 
 This is an index into an array of items (points or polygons), or a collection of items each uniquely identified by an integer (clips or envelopes). A VX is written as a variable length 2- or 4-byte element. If the index value is less than 65,280 (0xFF00), then the index is written as an unsigned two-byte integer. Otherwise the index is written as an unsigned four byte integer with bits 24-31 set. When reading an index, if the first byte encountered is 255 (0xFF), then the four-byte form is being used and the first byte should be discarded or masked out.
 
 ##### _Color_
 
-`COL12 ::= red[[F4]](#float), green[[F4]](#float), blue[[F4]](#float)` 
+> COL12 ::= red[[F4]](#float), green[[F4]](#float), blue[[F4]](#float)
 
 A color is written as a triple of floats representing the levels of red, green and blue. The nominal level range is [0.0, 1.0], but values outside this range are also possible.
 
 ##### _Coordinate_
 
-`VEC12 ::= X[[F4]](#float), Y[[F4]](#float), Z[[F4]](#float)`
+> VEC12 ::= X[[F4]](#float), Y[[F4]](#float), Z[[F4]](#float)
 
 3D coordinates are written as an XYZ vector in floating point format. The values are distances along the X, Y, and Z axes.
 
 ##### _Percentage_
 
-`FP4 ::= fraction[[F4]](#float)`
+> FP4 ::= fraction[[F4]](#float)
 
 Percentages are written as floats, with 1.0 representing 100%.
 
 ##### _Angle_
 
-`ANG4 ::= radians[[F4]](#float)`
+> ANG4 ::= radians[[F4]](#float)
 Angles are specified as floating point values in radians.
 
 ##### _Filename_
 
-`FNAM0 ::= name[[S0]](#string)` 
+> FNAM0 ::= name[[S0]](#string)
+
 Filenames are written as strings in a platform-neutral format. For absolute (fully qualified) paths, the first node represents a disk or similar storage device, and its name is separated from the rest of the path by a colon. Other nodes in the path are separated by forward slashes.  disk:path/file  is an absolute path, and  path/subpath/file  is a relative path.
 
 ## Chunks
 
 The object file format is derived from the metaformat for binary files described in "[EA IFF 85 Standard for Interchange Format Files](http://static.lightwave3d.com/sdk/11-6/html/filefmts/eaiff85.html)."  The basic structural element  in an IFF file is the  _chunk_. A chunk consists of an ID tag, a size, and  _size_  bytes of data. If the size is odd, the chunk is followed by a 0 pad byte, so that the next chunk begins on an even byte boundary. (The pad byte isn't counted in the size.)
 
-`CHUNK ::= tag[[ID4]](#id-tag), length[[U4]](#unsigned-integer), data[...], pad[[U1]](#unsigned-integer)`
+> CHUNK ::= tag[[ID4]](#id-tag), length[[U4]](#unsigned-integer), data[...], pad[[U1]](#unsigned-integer) ?
 
 Within some chunks, object files use  _subchunks_, which are just like chunks except that the size is a 2-byte integer.
 
@@ -111,7 +112,7 @@ Within some chunks, object files use  _subchunks_, which are just like chunks ex
 
 In this document, chunks will be written as a chunk ID followed by a data description inside curly brackets:  **ID-tag { data }**. Given this notation, we can say formally that an object file is a  FORM  chunk of type  LWO2.
 
-> file ::= FORM { 'LWO2'[[ID4]](#id-tag), data[[CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_CHUNK)  * }
+> file ::= FORM { 'LWO2'[[ID4]](#id-tag), data[[CHUNK]]((#chunks))  * }
 
 Informally, object files start with the four bytes "FORM" followed by a four-byte integer giving the length of the file (minus 8) and the four byte ID "LWO2". The remainder of the data is a collection of chunks, some of which will contain subchunks.
 
@@ -119,26 +120,26 @@ To be read, IFF files must be  _parsed_. The order in which chunks can occur in 
 
 The following is a list of the defined chunks that can be found in an object file. Full descriptions of the contents of  ENVL,  CLIP  and  SURF  chunks are deferred to sections that follow the chunk list and comprise the remainder of this document.
 
-_Layer_
+##### _Layer_
 
-**LAYR { number[[U2]](#unsigned-integer), flags[[U2]](#unsigned-integer), pivot[[VEC12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VEC12), name[[S0]](#string), parent[[U2]](#unsigned-integer)  ? }**
+> LAYR { number[[U2]](#unsigned-integer), flags[[U2]](#unsigned-integer), pivot[[VEC12]]((#coordinate)), name[[S0]](#string), parent[[U2]](#unsigned-integer)  ? }
 
 Signals the start of a new layer. All the data chunks which follow will be included in this layer until another layer chunk is encountered. If data is encountered before a layer chunk, it goes into an arbitrary layer. If the least significant bit of  flags  is set, the layer is hidden. The parent index indicates the default parent for this layer and can be -1 or missing to indicate no parent.
 
-_Point List_
+##### _Point List_
 
-**PNTS { point-location[[VEC12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VEC12)  * }**
+> PNTS { point-location[[VEC12]]((#coordinate))  * }
 
 Lists (_x_,  _y_,  _z_) coordinate triples for a set of points. The number of points in the chunk is just the chunk size divided by 12. The  PNTS  chunk must precede the  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS),  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  and  [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  chunks that refer to it. These chunks list points using a 0-based index into  PNTS.
 
 The LightWave® coordinate system is left-handed, with +X to the right or east, +Y upward, and +Z forward or north. Object files don't contain explicit units, but by convention the unit is meters. Coordinates in  PNTS  are relative to the pivot point of the layer.
 
-_Vertex Mapping_
+#####  _Vertex Mapping_
 
-**VMAP { type[[ID4]](#id-tag), dimension[[U2]](#unsigned-integer), name[[S0]](#string),  
-( vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), value[[F4]](#float)  # dimension )* }**
+> VMAP { type[[ID4]](#id-tag), dimension[[U2]](#unsigned-integer), name[[S0]](#string),  
+> ( vert[[VX]]((#variable-length-index)), value[[F4]](#float)  # dimension )* }
 
-Associates a set of floating-point vectors with a set of points.  VMAPs begin with a type, a dimension (vector length) and a name. These are followed by a list of vertex/vector pairs. The vertex is given as an index into the most recent  [PNTS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PNTS)  chunk, in  [VX](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  format. The vector contains  dimension  floating-point values. There can be any number of these chunks, but they should all have different types or names.
+Associates a set of floating-point vectors with a set of points.  VMAPs begin with a type, a dimension (vector length) and a name. These are followed by a list of vertex/vector pairs. The vertex is given as an index into the most recent  [PNTS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PNTS)  chunk, in  [VX]((#variable-length-index))  format. The vector contains  dimension  floating-point values. There can be any number of these chunks, but they should all have different types or names.
 
 Some common type codes are
 
@@ -172,9 +173,9 @@ Some common type codes are
 
 Other widely used map types will almost certainly appear in the future.
 
-_Polygon List_
+#####  _Polygon List_
 
-**POLS { type[[ID4]](#id-tag), ( numvert+flags[[U2]](#unsigned-integer), vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  # numvert )* }**
+> POLS { type[[ID4]](#id-tag), ( numvert+flags[[U2]](#unsigned-integer), vert[[VX]]((#variable-length-index))  # numvert )* }
 
 A list of polygons for the current layer. Possible polygon types include:
 
@@ -210,7 +211,7 @@ Lists the tag strings that can be associated with polygons by the  [PTAG](http:/
 
 _Polygon Tag Mapping_
 
-**PTAG { type[[ID4]](#id-tag), ( poly[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), tag[[U2]](#unsigned-integer)  )* }**
+**PTAG { type[[ID4]](#id-tag), ( poly[[VX]]((#variable-length-index)), tag[[U2]](#unsigned-integer)  )* }**
 
 Associates tags of a given type with polygons in the most recent  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS)  chunk. The most common polygon tag types are
 
@@ -231,7 +232,7 @@ The polygon is identified by an index into the previous  [POLS](http://static.li
 _Discontinuous Vertex Mapping_
 
 **VMAD { type[[ID4]](#id-tag), dimension[[U2]](#unsigned-integer), name[[S0]](#string),  
-( vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), poly[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), value[[F4]](#float)  # dimension )* }**
+( vert[[VX]]((#variable-length-index)), poly[[VX]]((#variable-length-index)), value[[F4]](#float)  # dimension )* }**
 
 (Introduced with LightWave® 6.5.) Associates a set of floating-point vectors with the vertices of specific polygons.  VMADs are similar to  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)s, but they assign vectors to polygon vertices rather than points. For a given mapping, a  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  always assigns only one vector to a point, while a  VMAD  can assign as many vectors to a point as there are polygons sharing the point.
 
@@ -255,7 +256,7 @@ The UV subdivision type ids are:
 
 _Envelope Definition_
 
-**[ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)  { index[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }**
+**[ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)  { index[[VX]]((#variable-length-index)), attributes[[SUB-CHUNK]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_SUBCH)  * }**
 
 An array of keys. Each  ENVL  chunk defines the value of a single parameter channel as a function of time. The index is used to identify this envelope uniquely and can have any non-zero value less than 0x1000000. Following the index is a collection of subchunks that describe the envelope. These are documented below, in the  [Envelope Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)section.
 
@@ -273,7 +274,7 @@ Describes the shading attributes of a surface. The name uniquely identifies the 
 
 _Bounding Box_
 
-**BBOX { min[[VEC12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VEC12), max[[VEC12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VEC12)  }**
+**BBOX { min[[VEC12]]((#coordinate)), max[[VEC12]]((#coordinate))  }**
 
 Store the bounding box for the vertex data in a layer. Optional. The  min  and  max  vectors are the lower and upper corners of the bounding box.
 
@@ -393,13 +394,13 @@ The  [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLI
 
 _Still Image_
 
-**STIL { name[[FNAM0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FNAM0)  }**
+**STIL { name[[FNAM0]]((#filename))  }**
 
 The source is a single still image referenced by a filename in neutral path format.
 
 _Image Sequence_
 
-**ISEQ { num-digits[[U1]](#unsigned-integer), flags[[U1]](#unsigned-integer), offset[[I2]](#signed-integer), reserved[[U2]](#unsigned-integer), start[[I2]](#signed-integer), end[[I2]](#signed-integer), prefix[[FNAM0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FNAM0), suffix[[S0]](#string)  }**
+**ISEQ { num-digits[[U1]](#unsigned-integer), flags[[U1]](#unsigned-integer), offset[[I2]](#signed-integer), reserved[[U2]](#unsigned-integer), start[[I2]](#signed-integer), end[[I2]](#signed-integer), prefix[[FNAM0]]((#filename)), suffix[[S0]](#string)  }**
 
 The source is a numbered sequence of still image files. Each filename contains a fixed number of decimal digits that specify a frame number, along with a prefix (the part before the frame number, which includes the path) and a suffix (the part after the number, typically a PC-style extension that identifies the file format). The prefix and suffix are the same for all files in the sequence.
 
@@ -407,7 +408,7 @@ The flags include bits for looping and interlace. The offset is added to the cur
 
 _Plug-in Animation_
 
-**ANIM { filename[[FNAM0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FNAM0), server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }**
+**ANIM { filename[[FNAM0]]((#filename)), server-name[[S0]](#string), flags[[U2]](#unsigned-integer), data[...] }**
 
 This chunk indicates that the source imagery comes from a plug-in animation loader. The loader is defined by the server name, a flags value, and the server's data.
 
@@ -419,7 +420,7 @@ The source is a copy, or instance, of another clip, given by the index. The stri
 
 _Color-cycling Still_
 
-**STCC { lo[[I2]](#signed-integer), hi[[I2]](#signed-integer), name[[FNAM0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FNAM0)  }**
+**STCC { lo[[I2]](#signed-integer), hi[[I2]](#signed-integer), name[[FNAM0]]((#filename))  }**
 
 A still image with color-cycling is a source defined by a neutral-format name and cycling parameters.  lo  and  hi  are indexes into the image's color table. Within this range, the color table entries are shifted over time to cycle the colors in the image. If  lois less than  hi, the colors cycle forward, and if  hi  is less than  lo, they go backwards.
 
@@ -433,13 +434,13 @@ Defines source times for an animated clip.
 
 _Color Space RGB_
 
-**CLRS { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FNAM0)  }**
+**CLRS { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]]((#filename))  }**
 
 Contains the color space of the texture. If the flag is 0, then the color space is contained in the following 2 bytes. That color space is defined by the LWCOLORSPACE enum. If the flag is set to 1, then the file name of the color space is save as a local string.
 
 _Color Space Alpha_
 
-**CLRA { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FNAM0)  }**
+**CLRA { flags[[U2]](#signed-integer4), colorspace[[U2]](#signed-integer4), filename[[FNAM0]]((#filename))  }**
 
 Contains the color space of the texture alpha. If the flag is 0, then the color space is contained in the following 2 bytes. That color space is defined by the LWCOLORSPACE enum. If the flag is set to 1, then the file name of the color space is save as a local string.
 
@@ -457,25 +458,25 @@ Contains the index to the current image dithering.
 
 _Contrast_
 
-**CONT { contrast-delta[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**CONT { contrast-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 RGB levels are altered in proportion to their distance from 0.5. Positive deltas move the levels toward one of the extremes (0.0 or 1.0), while negative deltas move them toward 0.5. The default is 0.
 
 _Brightness_
 
-**BRIT { brightness-delta[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**BRIT { brightness-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 The delta is added to the RGB levels. The default is 0.
 
 _Saturation_
 
-**SATR { saturation-delta[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**SATR { saturation-delta[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 The saturation of an RGB color is defined as  (max - min)/max, where  max  and  min  are the maximum and minimum of the three RGB levels. This is a measure of the intensity or purity of a color. Positive deltas turn up the saturation by increasing the  maxcomponent and decreasing the  min  one, and negative deltas have the opposite effect. The default is 0.
 
 _Hue_
 
-**HUE { hue-rotation[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**HUE { hue-rotation[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 The hue of an RGB color is an angle defined as
 
@@ -487,7 +488,7 @@ with values shifted into the [0, 1] interval when necessary. The levels between 
 
 _Gamma Correction_
 
-**GAMM { gamma[[F4]](#float), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**GAMM { gamma[[F4]](#float), envelope[[VX]]((#variable-length-index))  }**
 
 Gamma correction alters the distribution of light and dark in an image by raising the RGB levels to a small power. By convention, the gamma is stored as the inverse of this power. A gamma of 0.0 forces all RGB levels to 0.0. The default is 1.0.
 
@@ -519,31 +520,31 @@ The following surface subchunks define the base characteristics of a surface. Th
 
 _Base Color_
 
-**COLR { base-color[[COL12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_COL12), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**COLR { base-color[[COL12]]((#color)), envelope[[VX]]((#variable-length-index))  }**
 
 The base color of the surface, which is the color that lies under all the other texturing attributes.
 
 _Base Shading Values_
 
-**DIFF, LUMI, SPEC, REFL, TRAN, TRNL { intensity[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**DIFF, LUMI, SPEC, REFL, TRAN, TRNL { intensity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 The base level of the surface's diffuse, luminosity, specular, reflection, transparency, or translucency settings. Except for diffuse, if any of these subchunks is absent for a surface, a value of zero is assumed. The default diffuse value is 1.0.
 
 _Specular Glossiness_
 
-**GLOS { glossiness[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**GLOS { glossiness[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 Glossiness controls the falloff of specular highlights. The intensity of a specular highlight is calculated as cos_n_  _a_, where  _a_  is the angle between the reflection and view vectors. The power  _n_  is the specular exponent. The  GLOS  chunk stores a glossiness  _g_  as a floating point fraction related to  _n_  by:  _n_  = 2(10_g_  + 2). A glossiness of 20% (0.2) gives a specular exponent of 24, or 16, equivalent to the "Low" glossiness preset in versions of LightWave® prior to 6.0. Likewise 40% is 64 or "Medium," 60% is 256 or "High," and 80% is 1024 or "Maximum." The  GLOS  subchunk is only meaningful when the specularity in  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/s_Shad)  is non-zero. If  GLOS  is missing, a value of 40% is assumed.
 
 _Diffuse Sharpness_
 
-**SHRP { sharpness[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**SHRP { sharpness[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 Diffuse sharpness models non-Lambertian surfaces. The sharpness refers to the transition from lit to unlit portions of the surface, where the difference in diffuse shading is most obvious. For a sharpness of 0.0, diffuse shading of a sphere produces a linear gradient. A sharpness of 50% (0.5) corresponds to the fixed "Sharp Terminator" switch in versions of LightWave® prior to 6.0. It produces planet-like shading on a sphere, with a brightly lit day side and a rapid falloff near the day/night line (the terminator). 100% sharpness is more like the Moon, with no falloff until just before the terminator.
 
 _Bump Intensity_
 
-**BUMP { strength[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**BUMP { strength[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 Bump strength scales the height of the bumps in the gradient calculation. Higher values have the effect of increasing the contrast of the bump shading. The default value is 1.0.
 
@@ -555,7 +556,7 @@ The sidedness of a polygon can be 1 for front-only, or 3 for front and back. If 
 
 _Max Smoothing Angle_
 
-**SMAN { max-smoothing-angle[[ANG4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ANG4)  }**
+**SMAN { max-smoothing-angle[[ANG4]]((#angle))  }**
 
 The maximum angle between adjacent polygons that will be smooth shaded. Shading across edges at higher angles won't be interpolated (the polygons will appear to meet at a sharp seam). If this chunk is missing, or if the value is <= 0, then the polygons are not smoothed.
 
@@ -585,25 +586,25 @@ If there is no  RFOP  subchunk, a value of 0 is assumed.
 
 _Reflection Map Image_
 
-**RIMG { image[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**RIMG { image[[VX]]((#variable-length-index))  }**
 
 A surface reflects this image as if it were spherically wrapped around the scene. The  RIMG  is only used if the reflection options in  [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP)  are set to use an image and the reflectivity of the surface in  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  is non-zero. The image is the index of a  [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  chunk, or zero to indicate no image.
 
 _Reflection Map Image Seam Angle_
 
-**RSAN { seam-angle[[ANG4]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_ANG4), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**RSAN { seam-angle[[ANG4]]((#angle)), envelope[[VX]]((#variable-length-index))  }**
 
 This angle is the heading angle of the reflection map seam. If missing, a value of zero is assumed.
 
 _Reflection Blurring_
 
-**RBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**RBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 The amount of blurring of reflections. The default is zero.
 
 _Refractive Index_
 
-**RIND { refractive-index[[F4]](#float), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**RIND { refractive-index[[F4]](#float), envelope[[VX]]((#variable-length-index))  }**
 
 The surface's index of refraction. This is used to bend refraction rays when raytraced refraction is enabled in the scene. The value is the ratio of the speed of light in a vacuum to the speed of light in the material (always >= 1.0 in the real world). The default is 1.0.
 
@@ -615,37 +616,37 @@ The transparency options are the same as the reflection options in  [RFOP](http:
 
 _Refraction Map Image_
 
-**TIMG { image[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**TIMG { image[[VX]]((#variable-length-index))  }**
 
 Like  [RIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIMG), but for refraction.
 
 _Refraction Blurring_
 
-**TBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**TBLR { blur-percentage[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 The amount of refraction blurring. The default is zero.
 
 _Color Highlights_
 
-**CLRH { color-highlights[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**CLRH { color-highlights[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 Specular highlights are ordinarily the color of the incident light. Color highlights models the behavior of dialectric and conducting materials, in which the color of the specular highlight tends to be closer to the color of the material. A higher color highlight value blends more of the surface color and less of the incident light color.
 
 _Color Filter_
 
-**CLRF { color-filter[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**CLRF { color-filter[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 The color filter percentage determines the amount by which rays passing through a transparent surface are tinted by the color of the surface.
 
 _Additive Transparency_
 
-**ADTR { additive[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**ADTR { additive[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 Additive transparency is a simple rendering trick that works independently of the mechanism associated with the  [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TRAN)  and related settings. The color of the surface is added to the color of the scene elements behind it in a proportion controlled by the additive value.
 
 _Glow Effect_
 
-**GLOW { type[[U2]](#unsigned-integer), intensity[[F4]](#float), intensity-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), size[[F4]](#float), size-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**GLOW { type[[U2]](#unsigned-integer), intensity[[F4]](#float), intensity-envelope[[VX]]((#variable-length-index)), size[[F4]](#float), size-envelope[[VX]]((#variable-length-index))  }**
 
 The glow effect causes a surface to spread and affect neighboring areas of the image. The type can be 0 for Hastings glow, and 1 for image convolution. The size and intensity define how large and how strong the effect is.
 
@@ -653,7 +654,7 @@ You may also encounter glow information written in a  GVAL  subchunk containing 
 
 _Render Outlines_
 
-**LINE { flags[[U2]](#unsigned-integer), ( size[[F4]](#float), size-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), ( color[[COL12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_COL12), color-envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  )? )? }**
+**LINE { flags[[U2]](#unsigned-integer), ( size[[F4]](#float), size-envelope[[VX]]((#variable-length-index)), ( color[[COL12]]((#color)), color-envelope[[VX]]((#variable-length-index))  )? )? }**
 
 The line effect draws the surface as a wireframe of the polygon edges. Currently the only flag defined is an enable switch in the low bit. The size is the thickness of the lines in pixels, and the color, if not given, is the base color of the surface. Note that you may encounter  LINE  subchunks with no color information (these will have a subchunk length of 8 bytes) and possibly without size information (subchunk length 2).
 
@@ -681,7 +682,7 @@ The alpha mode defines the alpha channel output options for the surface.
 
 _Vertex Color Map_
 
-**VCOL { intensity[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), vmap-type[[ID4]](#id-tag), name[[S0]](#string)  }**
+**VCOL { intensity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index)), vmap-type[[ID4]](#id-tag), name[[S0]](#string)  }**
 
 The vertex color map subchunk identifies an  RGB  or  RGBA  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  that will be used to color the surface.
 
@@ -752,7 +753,7 @@ True if the texture layer or shader should be evaluated during rendering. If  EN
 
 _Opacity_
 
-**OPAC { type[[U2]](#unsigned-integer), opacity[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**OPAC { type[[U2]](#unsigned-integer), opacity[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 Opacity is valid only for texture layers. It specifies how opaque the layer is with respect to the layers before it (beneath it) on the same channel, or how the layer is combined with the previous layers. The types can be
 
@@ -783,7 +784,7 @@ The  TMAP  subchunk contains a set of attribute chunks which describe the differ
 
 _Position, Orientation and Size_
 
-**CNTR, SIZE, ROTA { vector[[VEC12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VEC12), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**CNTR, SIZE, ROTA { vector[[VEC12]]((#coordinate)), envelope[[VX]]((#variable-length-index))  }**
 
 These subchunks each consist of a vector for the texture's size, center and rotation. The size and center are normal positional vectors in meters, and the rotation is a vector of heading, pitch and bank in radians. If missing, the center and rotation are assumed to be zero. The size should always be specified if it si to be used for any given mapping.
 
@@ -795,7 +796,7 @@ Specifies a reference object for the texture. The reference object is given by n
 
 _Falloff_
 
-**FALL { type[[U2]](#unsigned-integer), vector[[VEC12]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VEC12), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**FALL { type[[U2]](#unsigned-integer), vector[[VEC12]]((#coordinate)), envelope[[VX]]((#variable-length-index))  }**
 
 Texture effects may fall off with distance from the texture center if this subchunk is present. The vector represents a rate per unit distance along each axis. The type can be
 
@@ -861,7 +862,7 @@ The major axis used for planar, cylindrical and spherical projections. The value
 
 _Image Map_
 
-**IMAG { texture-image[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**IMAG { texture-image[[VX]]((#variable-length-index))  }**
 
 The  CLIP  index of the mapped image.
 
@@ -891,7 +892,7 @@ If no wrap options are specified, 1 is assumed.
 
 _Image Wrap Amount_
 
-**WRPW, WRPH { cycles[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**WRPW, WRPH { cycles[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 For cylindrical and spherical projections, these parameters control how many times the image repeats over each full interval.
 
@@ -921,7 +922,7 @@ The "sticky" or fixed projection time for front projection image maps. When on, 
 
 _Texture Amplitude_
 
-**TAMP { amplitude[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
+**TAMP { amplitude[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }**
 
 Appears in image texture layers applied to the bump channel. Texture amplitude scales the bump height derived from the pixel values. The default is 1.0.
 
