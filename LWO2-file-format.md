@@ -180,13 +180,13 @@ Other widely used map types will almost certainly appear in the future.
 
 A list of polygons for the current layer. Possible polygon types include:
 
-> **FACE**
-> 
-> "Regular" polygons, the most common.
-> 
-> **CURV**
-> 
-> Catmull-Rom splines. These are used during modeling and are currently ignored by the renderer.
+- **FACE**
+ 
+    - "Regular" polygons, the most common.
+
+- **CURV**
+
+    - Catmull-Rom splines. These are used during modeling and are currently ignored by the renderer.
 > 
 > **PTCH**
 > 
