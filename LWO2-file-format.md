@@ -5,7 +5,7 @@ November 9, 2001
 
 This document describes the LWO2 file format for 3D objects used by LightWave®. The LWO2 format is new for LightWave® 6.0. Also see the  [Object File Examples](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2ex/lwo2ex.html)  supplement.
 
--   [Introduction](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_intr)
+-   [Introduction](Introduction)
 -   [Data Types](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_type)
 -   [Chunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_file)
 -   [Envelope Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)
