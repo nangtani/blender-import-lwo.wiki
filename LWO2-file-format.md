@@ -4,7 +4,7 @@ http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html
 
 November 9, 2001
 
-This document describes the LWO2 file format for 3D objects used by LightWaveÂ®. The LWO2 format is new for LightWaveÂ® 6.0. Also see the  [Object File Examples](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2ex/lwo2ex.html)  supplement.
+This document describes the LWO2 file format for 3D objects used by LightWave®. The LWO2 format is new for LightWave® 6.0. Also see the  [Object File Examples](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2ex/lwo2ex.html)  supplement.
 
 -   [Introduction](#introduction)
 -   [Data Types](#data-types)
@@ -25,7 +25,7 @@ This document describes the LWO2 file format for 3D objects used by LightWaveÂ�
 
 ## Introduction
 
-The data in LightWave 3DÂ® object files comprise the points, polygons and surfaces that describe the geometry and appearance of an object. "Polygons" here means any of several geometric elements (faces, curves or patches, for example) defined by an ordered list of points, and "surfaces" refers to the collection of attributes, sometimes called materials, that define the visual surface properties of polygons.
+The data in LightWave 3D® object files comprise the points, polygons and surfaces that describe the geometry and appearance of an object. "Polygons" here means any of several geometric elements (faces, curves or patches, for example) defined by an ordered list of points, and "surfaces" refers to the collection of attributes, sometimes called materials, that define the visual surface properties of polygons.
 
 Object files can contain multiple layers, or parts, and each part can be a single connected mesh or several disjoint meshes. They may also contain one or more surface definitions with no points or polygons at all. Surface definitions can include references to other files (images, for example), plug-ins, and envelopes containing parameter values that vary over time.
 
@@ -47,17 +47,20 @@ An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-
 
 ##### _Unsigned Integer_
 
-**U1, U2, U4**  
+`U1, U2, U4` 
+
 Integers can be signed or unsigned and 1, 2 or 4 bytes in length. Signed integers are two's complement.
 
 ##### _Float_
 
-**F4**  
+`F4`
+
 4-byte IEEE floating-point values.
 
 ##### _String_
 
-**S0**  
+`S0` 
+
 Names or other character strings are written as a series of ASCII character values followed by a zero (or null) byte. If the length of the string including the null terminating byte is odd, an extra null is added so that the data that follows will begin on an even byte boundary.
 
 Several useful composite datatypes are built from these fundamental types.
@@ -65,38 +68,42 @@ Several useful composite datatypes are built from these fundamental types.
 ##### _Variable-length Index_
 
 `VX ::= index[[U2]](#unsigned-integer)  | (index + 0xFF000000)[[U4]](#unsigned-integer)`
+
 This is an index into an array of items (points or polygons), or a collection of items each uniquely identified by an integer (clips or envelopes). A VX is written as a variable length 2- or 4-byte element. If the index value is less than 65,280 (0xFF00), then the index is written as an unsigned two-byte integer. Otherwise the index is written as an unsigned four byte integer with bits 24-31 set. When reading an index, if the first byte encountered is 255 (0xFF), then the four-byte form is being used and the first byte should be discarded or masked out.
 
 ##### _Color_
 
-**COL12 ::= red[[F4]](#float), green[[F4]](#float), blue[[F4]](#float)**  
+`COL12 ::= red[[F4]](#float), green[[F4]](#float), blue[[F4]](#float)` 
+
 A color is written as a triple of floats representing the levels of red, green and blue. The nominal level range is [0.0, 1.0], but values outside this range are also possible.
 
 ##### _Coordinate_
 
-**VEC12 ::= X[[F4]](#float), Y[[F4]](#float), Z[[F4]](#float)**  
+`VEC12 ::= X[[F4]](#float), Y[[F4]](#float), Z[[F4]](#float)`
+
 3D coordinates are written as an XYZ vector in floating point format. The values are distances along the X, Y, and Z axes.
 
 ##### _Percentage_
 
-**FP4 ::= fraction[[F4]](#float)**  
+`FP4 ::= fraction[[F4]](#float)`
+
 Percentages are written as floats, with 1.0 representing 100%.
 
 ##### _Angle_
 
-**ANG4 ::= radians[[F4]](#float)**  
+`ANG4 ::= radians[[F4]](#float)`
 Angles are specified as floating point values in radians.
 
 ##### _Filename_
 
-**FNAM0 ::= name[[S0]](#string)**  
+`FNAM0 ::= name[[S0]](#string)` 
 Filenames are written as strings in a platform-neutral format. For absolute (fully qualified) paths, the first node represents a disk or similar storage device, and its name is separated from the rest of the path by a colon. Other nodes in the path are separated by forward slashes.  disk:path/file  is an absolute path, and  path/subpath/file  is a relative path.
 
 ## Chunks
 
 The object file format is derived from the metaformat for binary files described in "[EA IFF 85 Standard for Interchange Format Files](http://static.lightwave3d.com/sdk/11-6/html/filefmts/eaiff85.html)."  The basic structural element  in an IFF file is the  _chunk_. A chunk consists of an ID tag, a size, and  _size_  bytes of data. If the size is odd, the chunk is followed by a 0 pad byte, so that the next chunk begins on an even byte boundary. (The pad byte isn't counted in the size.)
 
-> CHUNK ::= tag[[ID4]](#id-tag), length[[U4]](#unsigned-integer), data[...], pad[[U1]](#unsigned-integer)  ?
+`CHUNK ::= tag[[ID4]](#id-tag), length[[U4]](#unsigned-integer), data[...], pad[[U1]](#unsigned-integer)`
 
 Within some chunks, object files use  _subchunks_, which are just like chunks except that the size is a 2-byte integer.
 
@@ -124,7 +131,7 @@ _Point List_
 
 Lists (_x_,  _y_,  _z_) coordinate triples for a set of points. The number of points in the chunk is just the chunk size divided by 12. The  PNTS  chunk must precede the  [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS),  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  and  [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  chunks that refer to it. These chunks list points using a 0-based index into  PNTS.
 
-The LightWaveÂ® coordinate system is left-handed, with +X to the right or east, +Y upward, and +Z forward or north. Object files don't contain explicit units, but by convention the unit is meters. Coordinates in  PNTS  are relative to the pivot point of the layer.
+The LightWave® coordinate system is left-handed, with +X to the right or east, +Y upward, and +Z forward or north. Object files don't contain explicit units, but by convention the unit is meters. Coordinates in  PNTS  are relative to the pivot point of the layer.
 
 _Vertex Mapping_
 
@@ -181,7 +188,7 @@ A list of polygons for the current layer. Possible polygon types include:
 > 
 > **PTCH**
 > 
-> Subdivision patches. The  POLS  chunk contains the definition of the control cage polygons, and the patch is created by subdividing these polygons. The renderable geometry that results from subdivision is determined interactively by the user through settings within LightWaveÂ®. The subdivision method is undocumented.
+> Subdivision patches. The  POLS  chunk contains the definition of the control cage polygons, and the patch is created by subdividing these polygons. The renderable geometry that results from subdivision is determined interactively by the user through settings within LightWave®. The subdivision method is undocumented.
 > 
 > **MBAL**
 > 
@@ -193,7 +200,7 @@ A list of polygons for the current layer. Possible polygon types include:
 
 Each polygon is defined by a vertex count followed by a list of indexes into the most recent  [PNTS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PNTS)  chunk. The maximum number of vertices is 1023. The 6 high-order bits of the vertex count are flag bits with different meanings for each polygon type. When reading  POLS, remember to mask out the  flags  to obtain  numverts. (For  CURV  polygon: The two low order flags are for continuity control point toggles. The four remaining high order flag bits are additional vertex count bits; this brings the maximum number of vertices for  CURV  polygons to 2^14 = 16383.)
 
-When writing  POLS, the vertex list for each polygon should begin at a convex vertex and proceed clockwise as seen from the visible side of the polygon. LightWaveÂ® polygons are single-sided (although  [double-sidedness](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SIDE)  is a possible surface property), and the normal is defined as the cross product of the first and last edges.
+When writing  POLS, the vertex list for each polygon should begin at a convex vertex and proceed clockwise as seen from the visible side of the polygon. LightWave® polygons are single-sided (although  [double-sidedness](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SIDE)  is a possible surface property), and the normal is defined as the cross product of the first and last edges.
 
 _Tag Strings_
 
@@ -226,7 +233,7 @@ _Discontinuous Vertex Mapping_
 **VMAD { type[[ID4]](#id-tag), dimension[[U2]](#unsigned-integer), name[[S0]](#string),  
 ( vert[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), poly[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX), value[[F4]](#float)  # dimension )* }**
 
-(Introduced with LightWaveÂ® 6.5.) Associates a set of floating-point vectors with the vertices of specific polygons.  VMADs are similar to  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)s, but they assign vectors to polygon vertices rather than points. For a given mapping, a  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  always assigns only one vector to a point, while a  VMAD  can assign as many vectors to a point as there are polygons sharing the point.
+(Introduced with LightWave® 6.5.) Associates a set of floating-point vectors with the vertices of specific polygons.  VMADs are similar to  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)s, but they assign vectors to polygon vertices rather than points. For a given mapping, a  [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAP)  always assigns only one vector to a point, while a  VMAD  can assign as many vectors to a point as there are polygons sharing the point.
 
 The motivation for  VMADs is the problem of seams in UV texture mapping. If a UV map is topologically equivalent to a cylinder or a sphere, a seam is formed where the opposite edges of the map meet. Interpolation of UV coordinates across this discontinuity is aesthetically and mathematically incorrect. The  VMAD  substitutes an equivalent mapping that interpolates correctly. It only needs to do this for polygons in which the seam lies.
 
@@ -296,7 +303,7 @@ _Envelope Type_
 
 **TYPE { user-format[[U1]](#unsigned-integer), type[[U1]](#unsigned-integer)  }**
 
-The type subchunk records the format in which the envelope is displayed to the user and a type code that identifies the components of certain predefined envelope triples. The user format has no effect on the actual values, only the way they're presented in LightWaveÂ®'s interface.
+The type subchunk records the format in which the envelope is displayed to the user and a type code that identifies the components of certain predefined envelope triples. The user format has no effect on the actual values, only the way they're presented in LightWave®'s interface.
 
 > **02**  - Float
 > 
@@ -376,9 +383,9 @@ _Channel Name_
 
 **NAME { channel-name[[S0]](#string)  }**
 
-An optional name for the envelope. LightWaveÂ® itself ignores the names of surface envelopes, but plug-ins can browse the envelope database by name.
+An optional name for the envelope. LightWave® itself ignores the names of surface envelopes, but plug-ins can browse the envelope database by name.
 
-The source code in the  [sample/envelope](http://static.lightwave3d.com/sdk/11-6/sample/Layout/ChannelFilter/envelope/)  directory of the LightWaveÂ® plug-in SDK demonstrates interpolation and extrapolation of envelopes and shows how the contents of the  SPAN  subchunks define TCB, Bezier and Hermite curves.
+The source code in the  [sample/envelope](http://static.lightwave3d.com/sdk/11-6/sample/Layout/ChannelFilter/envelope/)  directory of the LightWave® plug-in SDK demonstrates interpolation and extrapolation of envelopes and shows how the contents of the  SPAN  subchunks define TCB, Bezier and Hermite curves.
 
 ## Clip Subchunks
 
@@ -508,7 +515,7 @@ The subchunks found in  [SURF](http://static.lightwave3d.com/sdk/11-6/html/filef
 
 ### Basic Surface Parameters
 
-The following surface subchunks define the base characteristics of a surface. These are the "start" values for the surface, prior to texturing and plug-in shading, and correspond to the options on the main window of the LightWaveÂ® Surface Editor. Even if textures and shaders completely obscure the base appearance of the surface in final rendering, these settings are still used for previewing and real-time rendering.
+The following surface subchunks define the base characteristics of a surface. These are the "start" values for the surface, prior to texturing and plug-in shading, and correspond to the options on the main window of the LightWave® Surface Editor. Even if textures and shaders completely obscure the base appearance of the surface in final rendering, these settings are still used for previewing and real-time rendering.
 
 _Base Color_
 
@@ -526,13 +533,13 @@ _Specular Glossiness_
 
 **GLOS { glossiness[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
-Glossiness controls the falloff of specular highlights. The intensity of a specular highlight is calculated as cos_n_  _a_, where  _a_  is the angle between the reflection and view vectors. The power  _n_  is the specular exponent. The  GLOS  chunk stores a glossiness  _g_  as a floating point fraction related to  _n_  by:  _n_  = 2(10_g_  + 2). A glossiness of 20% (0.2) gives a specular exponent of 24, or 16, equivalent to the "Low" glossiness preset in versions of LightWaveÂ® prior to 6.0. Likewise 40% is 64 or "Medium," 60% is 256 or "High," and 80% is 1024 or "Maximum." The  GLOS  subchunk is only meaningful when the specularity in  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/s_Shad)  is non-zero. If  GLOS  is missing, a value of 40% is assumed.
+Glossiness controls the falloff of specular highlights. The intensity of a specular highlight is calculated as cos_n_  _a_, where  _a_  is the angle between the reflection and view vectors. The power  _n_  is the specular exponent. The  GLOS  chunk stores a glossiness  _g_  as a floating point fraction related to  _n_  by:  _n_  = 2(10_g_  + 2). A glossiness of 20% (0.2) gives a specular exponent of 24, or 16, equivalent to the "Low" glossiness preset in versions of LightWave® prior to 6.0. Likewise 40% is 64 or "Medium," 60% is 256 or "High," and 80% is 1024 or "Maximum." The  GLOS  subchunk is only meaningful when the specularity in  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/s_Shad)  is non-zero. If  GLOS  is missing, a value of 40% is assumed.
 
 _Diffuse Sharpness_
 
 **SHRP { sharpness[[FP4]](#percentage), envelope[[VX]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_VX)  }**
 
-Diffuse sharpness models non-Lambertian surfaces. The sharpness refers to the transition from lit to unlit portions of the surface, where the difference in diffuse shading is most obvious. For a sharpness of 0.0, diffuse shading of a sphere produces a linear gradient. A sharpness of 50% (0.5) corresponds to the fixed "Sharp Terminator" switch in versions of LightWaveÂ® prior to 6.0. It produces planet-like shading on a sphere, with a brightly lit day side and a rapid falloff near the day/night line (the terminator). 100% sharpness is more like the Moon, with no falloff until just before the terminator.
+Diffuse sharpness models non-Lambertian surfaces. The sharpness refers to the transition from lit to unlit portions of the surface, where the difference in diffuse shading is most obvious. For a sharpness of 0.0, diffuse shading of a sphere produces a linear gradient. A sharpness of 50% (0.5) corresponds to the fixed "Sharp Terminator" switch in versions of LightWave® prior to 6.0. It produces planet-like shading on a sphere, with a brightly lit day side and a rapid falloff near the day/night line (the terminator). 100% sharpness is more like the Moon, with no falloff until just before the terminator.
 
 _Bump Intensity_
 
@@ -705,7 +712,7 @@ Each  BLOK  represents a texture layer applied to one of the surface channels, o
 
 Readers can simply compare ordinal strings using the C  strcmp  function to sort the  BLOKs into the correct order. Writers of  LWO2  files need to generate valid ordinal strings that put the texture layers and shaders in the right order. See the  [Object Examples](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2ex/lwo2ex.html#imap)  supplement for an example function that generates ordinal strings.
 
-To understand how LightWaveÂ® uses these, imagine that instead of strings, it used floating-point fractions as the ordinals. Whenever LightWaveÂ® needed to insert a new block between two existing blocks, it would find the new ordinal for the inserted block as the average of the other two, so that a block inserted between ordinals 0.5 and 0.6 would have an ordinal of 0.55.
+To understand how LightWave® uses these, imagine that instead of strings, it used floating-point fractions as the ordinals. Whenever LightWave® needed to insert a new block between two existing blocks, it would find the new ordinal for the inserted block as the average of the other two, so that a block inserted between ordinals 0.5 and 0.6 would have an ordinal of 0.55.
 
 But floating-point ordinals would limit the number of insertions to the (fixed) number of bits used to represent the mantissa. Ordinal strings are infinite-precision fractions written in base 255, using the ASCII values 1 to 255 as the digits (0 isn't used, since it's the special character that marks the end of the string).
 
