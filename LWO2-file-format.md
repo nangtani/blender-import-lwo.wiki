@@ -37,12 +37,13 @@ The atomic, or lowest-level, types used in object files are listed below. All of
 
 ##### _ID Tag_
 
-**ID4**  
+`ID4` 
+
 An ID tag is a sequence of 4 bytes containing 7-bit ASCII values, usually upper-case printable characters. These tags are used to identify the data that follows.  FORM,  SURF,  POLS, and  LWO2  are all examples of ID tags. ID tags can be interpreted as unsigned integers for comparison purposes.
 
 ##### _Signed Integer_
 
-**I1, I2, I4**
+`I1, I2, I4`
 
 ##### _Unsigned Integer_
 
@@ -63,7 +64,7 @@ Several useful composite datatypes are built from these fundamental types.
 
 ##### _Variable-length Index_
 
-**VX ::= index[[U2]](#unsigned-integer)  | (index + 0xFF000000)[[U4]](#unsigned-integer)**  
+`VX ::= index[[U2]](#unsigned-integer)  | (index + 0xFF000000)[[U4]](#unsigned-integer)`
 This is an index into an array of items (points or polygons), or a collection of items each uniquely identified by an integer (clips or envelopes). A VX is written as a variable length 2- or 4-byte element. If the index value is less than 65,280 (0xFF00), then the index is written as an unsigned two-byte integer. Otherwise the index is written as an unsigned four byte integer with bits 24-31 set. When reading an index, if the first byte encountered is 255 (0xFF), then the four-byte form is being used and the first byte should be discarded or masked out.
 
 ##### _Color_
