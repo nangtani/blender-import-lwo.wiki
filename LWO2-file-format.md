@@ -25,6 +25,7 @@ This document describes the LWO2 file format for 3D objects used by LightWave®.
 # Introduction
 ## Introduction2
 ### Introduction3
+#### Introduction3
 
 The data in LightWave 3D® object files comprise the points, polygons and surfaces that describe the geometry and appearance of an object. "Polygons" here means any of several geometric elements (faces, curves or patches, for example) defined by an ordered list of points, and "surfaces" refers to the collection of attributes, sometimes called materials, that define the visual surface properties of polygons.
 
