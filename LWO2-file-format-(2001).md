@@ -1,4 +1,4 @@
-http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html
+[Original Link](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html) [Wayback Link](https://web.archive.org/web/20151028210222/http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html)
 
 ### Object Files
 
@@ -393,7 +393,7 @@ The source code in the  [sample/envelope](http://static.lightwave3d.com/sdk/11-6
 
 ## Clip Subchunks
 
-The  [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  chunk contains a series of subchunks describing a single, possibly time-varying image. The first subchunk has to be one of the source chunks:  STIL,  ISEQ,  ANIM,  XREF  or  STCC.
+The  [CLIP](#image-or-image-sequence)  chunk contains a series of subchunks describing a single, possibly time-varying image. The first subchunk has to be one of the source chunks:  STIL,  ISEQ,  ANIM,  XREF  or  STCC.
 
 ##### _Still Image_
 
@@ -591,7 +591,7 @@ If there is no  RFOP  subchunk, a value of 0 is assumed.
 
 > RIMG { image[[VX]]((#variable-length-index))  }
 
-A surface reflects this image as if it were spherically wrapped around the scene. The  RIMG  is only used if the reflection options in  [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP)  are set to use an image and the reflectivity of the surface in  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  is non-zero. The image is the index of a  [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  chunk, or zero to indicate no image.
+A surface reflects this image as if it were spherically wrapped around the scene. The  RIMG  is only used if the reflection options in  [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP)  are set to use an image and the reflectivity of the surface in  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  is non-zero. The image is the index of a  [CLIP](#image-or-image-sequence)  chunk, or zero to indicate no image.
 
 ##### _Reflection Map Image Seam Angle_
 
@@ -1032,10 +1032,10 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [BRIT](#brightness)  Clip Brightness  
 - [BUMP](#bump-intensity)  Surface Bump Intensity  
 
-- [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_CHAN)  Channel Plug-in  
-- [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_CHAN)  Texture Layer Channel  
-- [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  Image, Image Sequence  
-- [CLRA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CLRA)  Color Space Alpha  
+- [CHAN](#plug-in-channel-modifiers)  Channel Plug-in  
+- [CHAN](#channel)  Texture Layer Channel  
+- [CLIP](#image-or-image-sequence)  Image, Image Sequence  
+- [CLRA](#color-space-alpha)  Color Space Alpha  
 - [CLRF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_CLRF)  Surface Color Filter  
 - [CLRH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_CLRH)  Surface Color Highlights  
 - [CLRS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CLRS)  Color Space RGB  
