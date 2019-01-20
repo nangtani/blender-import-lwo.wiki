@@ -746,7 +746,7 @@ The header contains an ordinal string (described above) and subchunks that are c
 
 > CHAN { texture-channel[[ID4]](#id-tag)  }
 
-This is required in all texture layer blocks and can have a value of  [COLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_COLR),  [DIFF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [LUMI](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [GLOS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOS),  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [RIND](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIND),  [TRNL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad), or  [BUMP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_BUMP), The texture layer is applied to the corresponding surface attribute. If present in a shader block, this value is ignored.
+This is required in all texture layer blocks and can have a value of  [COLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_COLR),  [DIFF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [LUMI](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [GLOS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOS),  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [RIND](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIND),  [TRNL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad), or  [BUMP]((#brightness)), The texture layer is applied to the corresponding surface attribute. If present in a shader block, this value is ignored.
 
 ##### _Enable State_
 
@@ -835,7 +835,7 @@ The projection defines how 2D coordinates in the image are transformed into 3D c
 
 > **0 - Planar**
 > 
-> The image is projected on a plane along the major axis (specified in the  [AXIS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_AXIS)  subchunk).  _r_  and  _s_  map to the other two axes.
+> The image is projected on a plane along the major axis (specified in the  [AXIS]((#major-axis))  subchunk).  _r_  and  _s_  map to the other two axes.
 > 
 > **1 - Cylindrical**
 > 
@@ -1009,7 +1009,7 @@ An array of integers defining the interpolation for the span preceding each key.
 
 #### Shaders
 
-Shaders are  [BLOK](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_BLOK)  subchunks with a header type of  SHDR. They are applied to a surface after all basic channels and texture layers are evaluated, and in the order specified by the ordinal sequence. The only header chunk they support is  ENAB  and they need only one data chunk to describe them.
+Shaders are  [BLOK]((#surface-block))  subchunks with a header type of  SHDR. They are applied to a surface after all basic channels and texture layers are evaluated, and in the order specified by the ordinal sequence. The only header chunk they support is  ENAB  and they need only one data chunk to describe them.
 
 ##### _Shader Algorithm_
 
@@ -1019,122 +1019,122 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 
 ## Chunk Index
 
-> [AAST](#antialiasing-strength)  Image Map Antialiasing Strength  
-> [ADTR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_ADTR)  Surface Additive Transparency  
-> [ALPH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_ALPH)  Surface Alpha Mode  
-> [ANIM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_ANIM)  Clip Animation  
-> [AXIS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_AXIS)  Displacement Axis  
-> [AXIS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_AXIS)  Image Map Major Axis  
-> [AXIS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_AXIS)  Procedural Texture Axis  
->   
-> [BBOX](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_BBOX)  Bounding Box  
-> [BLOK](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_BLOK)  Surface Block  
-> [BRIT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_BRIT)  Clip Brightness  
-> [BUMP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_BUMP)  Surface Bump Intensity  
->   
-> [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_CHAN)  Channel Plug-in  
-> [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_CHAN)  Texture Layer Channel  
-> [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  Image, Image Sequence  
-> [CLRA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CLRA)  Color Space Alpha  
-> [CLRF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_CLRF)  Surface Color Filter  
-> [CLRH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_CLRH)  Surface Color Highlights  
-> [CLRS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CLRS)  Color Space RGB  
-> [CNTR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_SIZE)  Texture Center  
-> [COLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_COLR)  Surface Base Color  
-> [CONT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CONT)  Clip Contrast  
-> [CSYS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_CSYS)  Texture Coordinate System  
->   
-> [DESC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_DESC)  Description Line  
-> [DIFF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Diffuse  
-> [DITH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_DITH)  Image Dithering  
->   
-> [ENAB](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_ENAB)  Surface Block Enable  
-> [ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ENVL)  Envelope  
->   
-> [FALL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_FALL)  Texture Falloff  
-> [FILT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_FILT)  Image Filtering  
-> [FKEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_FKEY)  Gradient Key Values  
-> [FORM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FORM)  IFF Format File  
-> [FUNC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_FUNC)  Procedural Texture Algorithm  
-> [FUNC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bs_FUNC)  Surface Shader Algorithm  
->   
-> [GAMM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_GAMM)  Clip Gamma Correction  
-> [GLOS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOS)  Surface Specular Glossiness  
-> [GLOW](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOW)  Surface Glow Effect  
-> [GREN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRxx)  Gradient End  
-> [GRPT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRPT)  Gradient Repeat Mode  
-> [GRST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRxx)  Gradient Start  
->   
-> [HUE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_HUE) Clip Hue  
->   
-> [ICON](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ICON)  Thumbnail Icon Image  
-> [IFLT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_IFLT)  Clip Image Filter  
-> [IKEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_IKEY)  Gradient Key Parameters  
-> [IMAG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_IMAG)  Image Map Image  
-> [INAM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_INAM)  Gradient Item Name  
-> [ISEQ](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_ISEQ)  Clip Image Sequence  
->   
-> [KEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_KEY) Keyframe Time and Value  
->   
-> [LAYR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_LAYR)  Layer  
-> [LINE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_LINE)  Surface Render Outlines  
-> [LUMI](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Luminosity  
->   
-> [NAME](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_NAME)  Envelope Channel Name  
-> [NEGA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_NEGA)  Clip Negative  
->   
-> [OPAC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_OPAC)  Texture Layer Opacity  
-> [OREF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_OREF)  Texture Reference Object  
-> [PFLT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_PFLT)  Clip Pixel Filter  
-> [PIXB](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_PIXB)  Image Map Pixel Blending  
-> [PNAM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_PNAM)  Gradient Parameter Name  
-> [PNTS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PNTS)  Point List  
-> [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS)  Polygon List  
-> [POST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_POST)  Envelope Post-Behavior  
-> [PRE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_PRE) Envelope Pre-Behavior  
-> [PROJ](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_PROJ)  Image Map Projection Mode  
-> [PTAG]((#polygon-tag-mapping))  Polygon Tag Mapping  
->   
-> [RBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RBLR)  Reflection Blurring  
-> [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Reflectivity  
-> [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP)  Surface Reflection Options  
-> [RIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIMG)  Surface Reflection Map Image  
-> [RIND](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIND)  Surface Refractive Index  
-> [ROTA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_SIZE)  Texture Rotation  
-> [RSAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RSAN)  Surface Reflection Map Image Seam Angle  
->   
-> [SPAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_SPAN)  Envelope Interval Interpolation  
-> [SATR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_SATR)  Clip Saturation  
-> [SHRP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SHRP)  Surface Diffuse Sharpness  
-> [SIDE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SIDE)  Surface Polygon Sidedness  
-> [SIZE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_SIZE)  Texture Size  
-> [SMAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SMAN)  Surface Max Smoothing Angle  
-> [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Specularity  
-> [STCC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_STCC)  Clip Color-cycling Still  
-> [STCK](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_STCK)  Sticky Projection  
-> [STIL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_STIL)  Clip Still Image  
-> [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  Surface Definition  
->   
-> [TAGS]((#tag-strings))  Tag Strings  
-> [TAMP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_TAMP)  Image Map Texture Amplitude  
-> [TBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TBLR)  Refraction Blurring  
-> [TEXT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TEXT)  Commentary Text  
-> [TIME](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_TIME)  Clip Time  
-> [TIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TIMG)  Surface Refraction Map Image  
-> [TMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TMAP)  Texture Mapping  
-> [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Transparency  
-> [TRNL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Translucency  
-> [TROP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TROP)  Surface Transparency Options  
-> [TYPE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_TYPE)  Envelope Type  
->   
-> [VALU](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_VALU)  Procedural Texture Value  
-> [VCOL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_VCOL)  Surface Vertex Color Map  
-> [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  Discontinuous Vertex Map  
-> [VMAP]((#uv-vertex-map))  Vertex Map  
-> [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_VMAP)  Image Map UV Vertex Map  
->   
-> [WRAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRAP)  Image Map Wrap Options  
-> [WRPW](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRPx)  Image Map Width Wrap Amount  
-> [WRPH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRPx)  Image Map Height Wrap Amount  
->   
-> [XREF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_XREF)  Clip Reference (Clone)
+- [AAST](#antialiasing-strength)  Image Map Antialiasing Strength  
+- [ADTR](#additive-transparency)  Surface Additive Transparency  
+- [ALPH](#alpha-mode)  Surface Alpha Mode  
+- [ANIM](#plug-in-animation)  Clip Animation  
+- [AXIS](#displacement-axis)  Displacement Axis  
+- [AXIS](#major-axis)  Image Map Major Axis  
+- [AXIS](#axis)  Procedural Texture Axis  
+-   
+- [BBOX](#bounding-box)  Bounding Box  
+- [BLOK](#surface-block)  Surface Block  
+- [BRIT](#brightness)  Clip Brightness  
+- [BUMP](#brightness)  Surface Bump Intensity  
+-   
+- [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_CHAN)  Channel Plug-in  
+- [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_CHAN)  Texture Layer Channel  
+- [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  Image, Image Sequence  
+- [CLRA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CLRA)  Color Space Alpha  
+- [CLRF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_CLRF)  Surface Color Filter  
+- [CLRH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_CLRH)  Surface Color Highlights  
+- [CLRS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CLRS)  Color Space RGB  
+- [CNTR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_SIZE)  Texture Center  
+- [COLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_COLR)  Surface Base Color  
+- [CONT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CONT)  Clip Contrast  
+- [CSYS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_CSYS)  Texture Coordinate System  
+-   
+- [DESC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_DESC)  Description Line  
+- [DIFF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Diffuse  
+- [DITH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_DITH)  Image Dithering  
+-   
+- [ENAB](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_ENAB)  Surface Block Enable  
+- [ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ENVL)  Envelope  
+-   
+- [FALL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_FALL)  Texture Falloff  
+- [FILT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_FILT)  Image Filtering  
+- [FKEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_FKEY)  Gradient Key Values  
+- [FORM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FORM)  IFF Format File  
+- [FUNC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_FUNC)  Procedural Texture Algorithm  
+- [FUNC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bs_FUNC)  Surface Shader Algorithm  
+-   
+- [GAMM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_GAMM)  Clip Gamma Correction  
+- [GLOS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOS)  Surface Specular Glossiness  
+- [GLOW](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOW)  Surface Glow Effect  
+- [GREN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRxx)  Gradient End  
+- [GRPT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRPT)  Gradient Repeat Mode  
+- [GRST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRxx)  Gradient Start  
+-   
+- [HUE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_HUE) Clip Hue  
+-   
+- [ICON](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ICON)  Thumbnail Icon Image  
+- [IFLT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_IFLT)  Clip Image Filter  
+- [IKEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_IKEY)  Gradient Key Parameters  
+- [IMAG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_IMAG)  Image Map Image  
+- [INAM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_INAM)  Gradient Item Name  
+- [ISEQ](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_ISEQ)  Clip Image Sequence  
+-   
+- [KEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_KEY) Keyframe Time and Value  
+-   
+- [LAYR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_LAYR)  Layer  
+- [LINE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_LINE)  Surface Render Outlines  
+- [LUMI](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Luminosity  
+-   
+- [NAME](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_NAME)  Envelope Channel Name  
+- [NEGA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_NEGA)  Clip Negative  
+-   
+- [OPAC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_OPAC)  Texture Layer Opacity  
+- [OREF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_OREF)  Texture Reference Object  
+- [PFLT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_PFLT)  Clip Pixel Filter  
+- [PIXB](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_PIXB)  Image Map Pixel Blending  
+- [PNAM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_PNAM)  Gradient Parameter Name  
+- [PNTS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_PNTS)  Point List  
+- [POLS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_POLS)  Polygon List  
+- [POST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_POST)  Envelope Post-Behavior  
+- [PRE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_PRE) Envelope Pre-Behavior  
+- [PROJ](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_PROJ)  Image Map Projection Mode  
+- [PTAG]((#polygon-tag-mapping))  Polygon Tag Mapping  
+-   
+- [RBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RBLR)  Reflection Blurring  
+- [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Reflectivity  
+- [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP)  Surface Reflection Options  
+- [RIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIMG)  Surface Reflection Map Image  
+- [RIND](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIND)  Surface Refractive Index  
+- [ROTA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_SIZE)  Texture Rotation  
+- [RSAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RSAN)  Surface Reflection Map Image Seam Angle  
+-   
+- [SPAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_SPAN)  Envelope Interval Interpolation  
+- [SATR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_SATR)  Clip Saturation  
+- [SHRP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SHRP)  Surface Diffuse Sharpness  
+- [SIDE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SIDE)  Surface Polygon Sidedness  
+- [SIZE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_SIZE)  Texture Size  
+- [SMAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SMAN)  Surface Max Smoothing Angle  
+- [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Specularity  
+- [STCC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_STCC)  Clip Color-cycling Still  
+- [STCK](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_STCK)  Sticky Projection  
+- [STIL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_STIL)  Clip Still Image  
+- [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  Surface Definition  
+-   
+- [TAGS]((#tag-strings))  Tag Strings  
+- [TAMP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_TAMP)  Image Map Texture Amplitude  
+- [TBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TBLR)  Refraction Blurring  
+- [TEXT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TEXT)  Commentary Text  
+- [TIME](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_TIME)  Clip Time  
+- [TIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TIMG)  Surface Refraction Map Image  
+- [TMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_TMAP)  Texture Mapping  
+- [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Transparency  
+- [TRNL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Translucency  
+- [TROP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TROP)  Surface Transparency Options  
+- [TYPE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_TYPE)  Envelope Type  
+-   
+- [VALU](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_VALU)  Procedural Texture Value  
+- [VCOL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_VCOL)  Surface Vertex Color Map  
+- [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  Discontinuous Vertex Map  
+- [VMAP]((#uv-vertex-map))  Vertex Map  
+- [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_VMAP)  Image Map UV Vertex Map  
+-   
+- [WRAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRAP)  Image Map Wrap Options  
+- [WRPW](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRPx)  Image Map Width Wrap Amount  
+- [WRPH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRPx)  Image Map Height Wrap Amount  
+-   
+- [XREF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_XREF)  Clip Reference (Clone)
