@@ -1,4 +1,5 @@
-[Original Link](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html) [Wayback Link](https://web.archive.org/web/20151028210222/http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html)
+[Original Link](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html) 
+[Wayback Link](https://web.archive.org/web/20151028210222/http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html)
 
 ### Object Files
 
