@@ -1026,12 +1026,12 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [AXIS](#displacement-axis)  Displacement Axis  
 - [AXIS](#major-axis)  Image Map Major Axis  
 - [AXIS](#axis)  Procedural Texture Axis  
--   
+
 - [BBOX](#bounding-box)  Bounding Box  
 - [BLOK](#surface-block)  Surface Block  
 - [BRIT](#brightness)  Clip Brightness  
 - [BUMP](#brightness)  Surface Bump Intensity  
--   
+
 - [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_CHAN)  Channel Plug-in  
 - [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_CHAN)  Texture Layer Channel  
 - [CLIP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_CLIP)  Image, Image Sequence  
@@ -1043,46 +1043,46 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [COLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_COLR)  Surface Base Color  
 - [CONT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_CONT)  Clip Contrast  
 - [CSYS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_CSYS)  Texture Coordinate System  
--   
+
 - [DESC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_DESC)  Description Line  
 - [DIFF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Diffuse  
 - [DITH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_DITH)  Image Dithering  
--   
+
 - [ENAB](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_ENAB)  Surface Block Enable  
 - [ENVL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ENVL)  Envelope  
--   
+
 - [FALL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_FALL)  Texture Falloff  
 - [FILT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_FILT)  Image Filtering  
 - [FKEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_FKEY)  Gradient Key Values  
 - [FORM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_FORM)  IFF Format File  
 - [FUNC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_FUNC)  Procedural Texture Algorithm  
 - [FUNC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bs_FUNC)  Surface Shader Algorithm  
--   
+
 - [GAMM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_GAMM)  Clip Gamma Correction  
 - [GLOS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOS)  Surface Specular Glossiness  
 - [GLOW](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOW)  Surface Glow Effect  
 - [GREN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRxx)  Gradient End  
 - [GRPT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRPT)  Gradient Repeat Mode  
 - [GRST](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_GRxx)  Gradient Start  
--   
+
 - [HUE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_HUE) Clip Hue  
--   
+
 - [ICON](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_ICON)  Thumbnail Icon Image  
 - [IFLT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_IFLT)  Clip Image Filter  
 - [IKEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_IKEY)  Gradient Key Parameters  
 - [IMAG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_IMAG)  Image Map Image  
 - [INAM](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bg_INAM)  Gradient Item Name  
 - [ISEQ](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_ISEQ)  Clip Image Sequence  
--   
+
 - [KEY](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_KEY) Keyframe Time and Value  
--   
+
 - [LAYR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_LAYR)  Layer  
 - [LINE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_LINE)  Surface Render Outlines  
 - [LUMI](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Luminosity  
--   
+
 - [NAME](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_NAME)  Envelope Channel Name  
 - [NEGA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_NEGA)  Clip Negative  
--   
+
 - [OPAC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_OPAC)  Texture Layer Opacity  
 - [OREF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_OREF)  Texture Reference Object  
 - [PFLT](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_PFLT)  Clip Pixel Filter  
@@ -1094,7 +1094,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [PRE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_PRE) Envelope Pre-Behavior  
 - [PROJ](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_PROJ)  Image Map Projection Mode  
 - [PTAG]((#polygon-tag-mapping))  Polygon Tag Mapping  
--   
+
 - [RBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RBLR)  Reflection Blurring  
 - [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Reflectivity  
 - [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP)  Surface Reflection Options  
@@ -1102,7 +1102,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [RIND](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIND)  Surface Refractive Index  
 - [ROTA](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bt_SIZE)  Texture Rotation  
 - [RSAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RSAN)  Surface Reflection Map Image Seam Angle  
--   
+
 - [SPAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_SPAN)  Envelope Interval Interpolation  
 - [SATR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_SATR)  Clip Saturation  
 - [SHRP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_SHRP)  Surface Diffuse Sharpness  
@@ -1114,7 +1114,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [STCK](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_STCK)  Sticky Projection  
 - [STIL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_STIL)  Clip Still Image  
 - [SURF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_SURF)  Surface Definition  
--   
+
 - [TAGS]((#tag-strings))  Tag Strings  
 - [TAMP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_TAMP)  Image Map Texture Amplitude  
 - [TBLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TBLR)  Refraction Blurring  
@@ -1126,15 +1126,15 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [TRNL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad)  Surface Translucency  
 - [TROP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_TROP)  Surface Transparency Options  
 - [TYPE](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_TYPE)  Envelope Type  
--   
+
 - [VALU](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bp_VALU)  Procedural Texture Value  
 - [VCOL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_VCOL)  Surface Vertex Color Map  
 - [VMAD](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#c_VMAD)  Discontinuous Vertex Map  
 - [VMAP]((#uv-vertex-map))  Vertex Map  
 - [VMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_VMAP)  Image Map UV Vertex Map  
--   
+
 - [WRAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRAP)  Image Map Wrap Options  
 - [WRPW](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRPx)  Image Map Width Wrap Amount  
 - [WRPH](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bi_WRPx)  Image Map Height Wrap Amount  
--   
+
 - [XREF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#i_XREF)  Clip Reference (Clone)
