@@ -1028,9 +1028,9 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [AXIS](#axis)  Procedural Texture Axis  
 
 - [BBOX](#bounding-box)  Bounding Box  
-- [BLOK](#surface-block)  Surface Block  
+- [BLOK](#surface-blocks)  Surface Block  
 - [BRIT](#brightness)  Clip Brightness  
-- [BUMP](#brightness)  Surface Bump Intensity  
+- [BUMP](#bump-intensity)  Surface Bump Intensity  
 
 - [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#e_CHAN)  Channel Plug-in  
 - [CHAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#bh_CHAN)  Texture Layer Channel  
