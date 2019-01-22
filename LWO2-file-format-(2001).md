@@ -1,7 +1,3 @@
-[Original Link](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html) 
-
-[Wayback Link](https://web.archive.org/web/20151028210222/http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html)
-
 ### Object Files
 
 November 9, 2001
@@ -263,7 +259,7 @@ The UV subdivision type ids are:
 
 > [ENVL](#envelope-subchunks) { index[[VX]]((#variable-length-index)), attributes[[SUB-CHUNK]]((#chunks))  * }
 
-An array of keys. Each  ENVL  chunk defines the value of a single parameter channel as a function of time. The index is used to identify this envelope uniquely and can have any non-zero value less than 0x1000000. Following the index is a collection of subchunks that describe the envelope. These are documented below, in the  [Envelope Subchunks](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#H_envl)section.
+An array of keys. Each  ENVL  chunk defines the value of a single parameter channel as a function of time. The index is used to identify this envelope uniquely and can have any non-zero value less than 0x1000000. Following the index is a collection of subchunks that describe the envelope. These are documented below, in the  [Envelope Subchunks](#envelope-subchunks) section.
 
 ##### _Image or Image Sequence_
 
@@ -311,25 +307,18 @@ The  [ENVL](#envelope-definition) chunk contains a series of subchunks describin
 
 The type subchunk records the format in which the envelope is displayed to the user and a type code that identifies the components of certain predefined envelope triples. The user format has no effect on the actual values, only the way they're presented in LightWave®'s interface.
 
-> **02**  - Float
-> 
-> **03**  - Distance
-> 
-> **04**  - Percent
-> 
-> **05**  - Angle
+- **02**  - Float
+- **03**  - Distance
+- **04**  - Percent
+- **05**  - Angle
 
 The predefined envelope types include the following.
 
-> **01, 02, 03**  - Position: X, Y, Z
-> 
-> **04, 05, 06**  - Rotation: Heading, Pitch, Bank
-> 
-> **07, 08, 09**  - Scale: X, Y, Z
-> 
-> **0A, 0B, 0C**  - Color: R, G, B
-> 
-> **0D, 0E, 0F**  - Falloff: X, Y, Z
+- **01, 02, 03**  - Position: X, Y, Z
+- **04, 05, 06**  - Rotation: Heading, Pitch, Bank
+- **07, 08, 09**  - Scale: X, Y, Z
+- **0A, 0B, 0C**  - Color: R, G, B
+- **0D, 0E, 0F**  - Falloff: X, Y, Z
 
 ##### _Pre-Behavior_
 
@@ -337,29 +326,29 @@ The predefined envelope types include the following.
 
 The pre-behavior for an envelope defines the signal value for times before the first key. The type code selects one of several predefined behaviors.
 
-> **0 - Reset**
-> 
-> Sets the value to 0.0.
-> 
-> **1 - Constant**
-> 
-> Sets the value to the value at the nearest key.
-> 
-> **2 - Repeat**
-> 
-> Repeats the interval between the first and last keys (the primary interval).
-> 
-> **3 - Oscillate**
-> 
-> Like Repeat, but alternating copies of the primary interval are time-reversed.
-> 
-> **4 - Offset Repeat**
-> 
-> Like Repeat, but offset by the difference between the values of the first and last keys.
-> 
-> **5 - Linear**
-> 
-> Linearly extrapolates the value based on the tangent at the nearest key.
+- **0 - Reset**
+
+    - Sets the value to 0.0.
+
+- **1 - Constant**
+
+    - Sets the value to the value at the nearest key.
+
+- **2 - Repeat**
+
+    - Repeats the interval between the first and last keys (the primary interval).
+
+- **3 - Oscillate**
+
+    - Like Repeat, but alternating copies of the primary interval are time-reversed.
+
+- **4 - Offset Repeat**
+
+    - Like Repeat, but offset by the difference between the values of the first and last keys.
+
+- **5 - Linear**
+
+    - Linearly extrapolates the value based on the tangent at the nearest key.
 
 ##### _Post-Behavior_
 
@@ -539,7 +528,7 @@ The base level of the surface's diffuse, luminosity, specular, reflection, trans
 
 > GLOS { glossiness[[FP4]](#percentage), envelope[[VX]]((#variable-length-index))  }
 
-Glossiness controls the falloff of specular highlights. The intensity of a specular highlight is calculated as cos_n_  _a_, where  _a_  is the angle between the reflection and view vectors. The power  _n_  is the specular exponent. The  GLOS  chunk stores a glossiness  _g_  as a floating point fraction related to  _n_  by:  _n_  = 2(10_g_  + 2). A glossiness of 20% (0.2) gives a specular exponent of 24, or 16, equivalent to the "Low" glossiness preset in versions of LightWave® prior to 6.0. Likewise 40% is 64 or "Medium," 60% is 256 or "High," and 80% is 1024 or "Maximum." The  GLOS  subchunk is only meaningful when the specularity in  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/s_Shad)  is non-zero. If  GLOS  is missing, a value of 40% is assumed.
+Glossiness controls the falloff of specular highlights. The intensity of a specular highlight is calculated as cos_n_  _a_, where  _a_  is the angle between the reflection and view vectors. The power  _n_  is the specular exponent. The  GLOS  chunk stores a glossiness  _g_  as a floating point fraction related to  _n_  by:  _n_  = 2(10_g_  + 2). A glossiness of 20% (0.2) gives a specular exponent of 24, or 16, equivalent to the "Low" glossiness preset in versions of LightWave® prior to 6.0. Likewise 40% is 64 or "Medium," 60% is 256 or "High," and 80% is 1024 or "Maximum." The  GLOS  subchunk is only meaningful when the specularity in  [SPEC](#base-shading-values)  is non-zero. If  GLOS  is missing, a value of 40% is assumed.
 
 ##### _Diffuse Sharpness_
 
@@ -571,21 +560,21 @@ The maximum angle between adjacent polygons that will be smooth shaded. Shading 
 
 Reflection options is a numeric code that describes how reflections are handled for this surface and is only meaningful if the reflectivity in  [REFL](#base-shading-values) is non-zero.
 
-> **0 - Backdrop Only**
-> 
-> Only the backdrop is reflected.
-> 
-> **1 - Raytracing + Backdrop**
-> 
-> Objects in the scene are reflected when raytracing is enabled. Rays that don't intercept an object are assigned the backdrop color.
-> 
-> **2 - Spherical Map**
-> 
-> If an image is provided in an  [RIMG](#reflection-map-image) subchunk, the image is reflected as if it were spherically wrapped around the scene.
-> 
-> **3 - Raytracing + Spherical Map**
-> 
-> Objects in the scene are reflected when raytracing is enabled. Rays that don't intercept an object are assigned a color from the image map.
+- **0 - Backdrop Only**
+
+    - Only the backdrop is reflected.
+
+- **1 - Raytracing + Backdrop**
+
+    - Objects in the scene are reflected when raytracing is enabled. Rays that don't intercept an object are assigned the backdrop color.
+
+- **2 - Spherical Map**
+
+    - If an image is provided in an  [RIMG](#reflection-map-image) subchunk, the image is reflected as if it were spherically wrapped around the scene.
+
+- **3 - Raytracing + Spherical Map**
+
+    - Objects in the scene are reflected when raytracing is enabled. Rays that don't intercept an object are assigned a color from the image map.
 
 If there is no  RFOP  subchunk, a value of 0 is assumed.
 
@@ -617,13 +606,13 @@ The surface's index of refraction. This is used to bend refraction rays when ray
 
 > TROP { transparency-options[[U2]](#unsigned-integer)  }
 
-The transparency options are the same as the reflection options in  [RFOP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RFOP), but for refraction.
+The transparency options are the same as the reflection options in  [RFOP]((#reflection-options)), but for refraction.
 
 ##### _Refraction Map Image_
 
 > TIMG { image[[VX]]((#variable-length-index))  }
 
-Like  [RIMG](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIMG), but for refraction.
+Like  [RIMG]((#reflection-map-image)), but for refraction.
 
 ##### _Refraction Blurring_
 
@@ -665,25 +654,25 @@ The line effect draws the surface as a wireframe of the polygon edges. Currently
 
 ##### _Alpha Mode_
 
-> ALPH { mode[[U2]](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#t_U2), value[[FP4]](#percentage)  }
+> ALPH { mode[[U2]]((#unsigned-integer)), value[[FP4]](#percentage)  }
 
 The alpha mode defines the alpha channel output options for the surface.
 
-> **0 - Unaffected by Surface**
-> 
-> The surface has no effect on the alpha channel when rendered.
-> 
-> **1 - Constant Value**
-> 
-> The alpha channel will be written with the constant value following the mode in the subchunk.
-> 
-> **2 - Surface Opacity**
-> 
-> The alpha value is derived from surface opacity, which is the default if the  ALPH  chunk is missing.
-> 
-> **3 - Shadow Density**
-> 
-> The alpha value comes from the shadow density.
+- **0 - Unaffected by Surface**
+
+    - The surface has no effect on the alpha channel when rendered.
+
+- **1 - Constant Value**
+
+    - The alpha channel will be written with the constant value following the mode in the subchunk.
+
+- **2 - Surface Opacity**
+
+    - The alpha value is derived from surface opacity, which is the default if the  ALPH  chunk is missing.
+
+- **3 - Shadow Density**
+
+    - The alpha value comes from the shadow density.
 
 ##### _Vertex Color Map_
 
@@ -737,10 +726,10 @@ Every block contains a header subchunk.
 
 The ID of the header subchunk identifies the block type and can be one of the following.
 
-> **IMAP**  - an image map texture  
-> **PROC**  - a procedural texture  
-> **GRAD**  - a gradient texture  
-> **SHDR**  - a shader plug-in
+- **IMAP**  - an image map texture  
+- **PROC**  - a procedural texture  
+- **GRAD**  - a gradient texture  
+- **SHDR**  - a shader plug-in
 
 The header contains an ordinal string (described above) and subchunks that are common to all block types.
 
@@ -748,7 +737,7 @@ The header contains an ordinal string (described above) and subchunks that are c
 
 > CHAN { texture-channel[[ID4]](#id-tag)  }
 
-This is required in all texture layer blocks and can have a value of  [COLR](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_COLR),  [DIFF](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [LUMI](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [SPEC](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [GLOS](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_GLOS),  [REFL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [TRAN](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad),  [RIND](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_RIND),  [TRNL](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#s_Shad), or  [BUMP]((#brightness)), The texture layer is applied to the corresponding surface attribute. If present in a shader block, this value is ignored.
+This is required in all texture layer blocks and can have a value of  [COLR](#base-color),  [DIFF](#base-shading-values),  [LUMI](#base-shading-values),  [SPEC](#base-shading-values),  [GLOS](#specular-glosiness),  [REFL](#base-shading-values),  [TRAN](#base-shading-values),  [RIND](#refractive-index),  [TRNL](#base-shading-values), or  [BUMP]((#brightness)), The texture layer is applied to the corresponding surface attribute. If present in a shader block, this value is ignored.
 
 ##### _Enable State_
 
@@ -762,14 +751,14 @@ True if the texture layer or shader should be evaluated during rendering. If  EN
 
 Opacity is valid only for texture layers. It specifies how opaque the layer is with respect to the layers before it (beneath it) on the same channel, or how the layer is combined with the previous layers. The types can be
 
-> 0 - Normal  
-> 1 - Subtractive  
-> 2 - Difference  
-> 3 - Multiply  
-> 4 - Divide  
-> 5 - Alpha  
-> 6 - Texture Displacement  
-> 7 - Additive
+- 0 - Normal  
+- 1 - Subtractive  
+- 2 - Difference  
+- 3 - Multiply  
+- 4 - Divide  
+- 5 - Alpha  
+- 6 - Texture Displacement  
+- 7 - Additive
 
 Alpha opacity uses the current layer as an alpha channel. The previous layers are visible where the current layer is white and transparent where the current layer is black. Texture Displacement distorts the underlying layers. If  OPAC  is missing, 100% Additive opacity is assumed.
 
@@ -805,19 +794,19 @@ Specifies a reference object for the texture. The reference object is given by n
 
 Texture effects may fall off with distance from the texture center if this subchunk is present. The vector represents a rate per unit distance along each axis. The type can be
 
-> **0 - Cubic**
-> 
-> Falloff is linear along all three axes independently.
-> 
-> **1 - Spherical**
-> 
-> Falloff is proportional to the Euclidean distance from the center.
-> 
-> **2 - Linear X  
-> 3 - Linear Y  
-> 4 - Linear Z**
-> 
-> Falloff is linear only along the specified axis. The other two vector components are ignored.
+- **0 - Cubic**
+
+    - Falloff is linear along all three axes independently.
+
+- **1 - Spherical**
+
+    - Falloff is proportional to the Euclidean distance from the center.
+
+- **2 - Linear X** 
+- **3 - Linear Y** 
+- **4 - Linear Z**
+
+    - Falloff is linear only along the specified axis. The other two vector components are ignored.
 
 ##### _Coordinate System_
 
@@ -827,7 +816,7 @@ The coordinate system can be 0 for object coordinates (the default if the chunk 
 
 #### Image Maps
 
-Texture blocks with a header type of  IMAP  are image maps. These use an image to modulate one of the surface channels. In addition to the basic parameters listed below, the block may also contain a  [TMAP](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html#Hs_TMAP)  chunk.
+Texture blocks with a header type of  IMAP  are image maps. These use an image to modulate one of the surface channels. In addition to the basic parameters listed below, the block may also contain a  [TMAP](#texture-mapping)  chunk.
 
 ##### _Projection Mode_
 
@@ -835,29 +824,29 @@ Texture blocks with a header type of  IMAP  are image maps. These use an image t
 
 The projection defines how 2D coordinates in the image are transformed into 3D coordinates in the scene. In the following list of projections, image coordinates are called  _r_  (horizontal) and  _s_  (vertical).
 
-> **0 - Planar**
-> 
-> The image is projected on a plane along the major axis (specified in the  [AXIS]((#major-axis))  subchunk).  _r_  and  _s_  map to the other two axes.
-> 
-> **1 - Cylindrical**
-> 
-> The image is wrapped cylindrically around the major axis.  _r_  maps to longitude (angle around the major axis).
-> 
-> **2 - Spherical**
-> 
-> The image is wrapped spherically around the major axis.  _r_  and  _s_map to longitude and latitude.
-> 
-> **3 - Cubic**
-> 
-> Like Planar, but projected along all three axes. The dominant axis of the geometric normal selects the projection axis for a given surface spot.
-> 
-> **4 - Front Projection**
-> 
-> The image is projected on the current camera's viewplane.  _r_  and  _s_map to points on the viewplane.
-> 
-> **5 - UV**
-> 
-> _r_  and  _s_  map to points (_u_,  _v_) defined for the geometry using a vertex map (identified in the  BLOK's  [VMAP](#uv-vertex-map) subchunk).
+- **0 - Planar**
+
+    - The image is projected on a plane along the major axis (specified in the  [AXIS]((#major-axis))  subchunk).  _r_  and  _s_  map to the other two axes.
+
+- **1 - Cylindrical**
+
+    - The image is wrapped cylindrically around the major axis.  _r_  maps to longitude (angle around the major axis).
+
+- **2 - Spherical**
+
+    - The image is wrapped spherically around the major axis.  _r_  and  _s_map to longitude and latitude.
+
+- **3 - Cubic**
+
+    - Like Planar, but projected along all three axes. The dominant axis of the geometric normal selects the projection axis for a given surface spot.
+
+- **4 - Front Projection**
+
+T    - he image is projected on the current camera's viewplane.  _r_  and  _s_map to points on the viewplane.
+
+- **5 - UV**
+
+    - _r_  and  _s_  map to points (_u_,  _v_) defined for the geometry using a vertex map (identified in the  BLOK's  [VMAP](#uv-vertex-map) subchunk).
 
 ##### _Major Axis_
 
@@ -877,21 +866,21 @@ The  CLIP  index of the mapped image.
 
 Specifies how the color of the texture is derived for areas outside the image.
 
-> **0 - Reset**
-> 
-> Areas outside the image are assumed to be black. The ultimate effect of this depends on the opacity settings. For an additive texture layer on the color channel, the final color will come from the preceding layers or from the base color of the surface.
-> 
-> **1 - Repeat**
-> 
-> The image is repeated or tiled.
-> 
-> **2 - Mirror**
-> 
-> Like repeat, but alternate tiles are mirror-reversed.
-> 
-> **3 - Edge**
-> 
-> The color is taken from the image's nearest edge pixel.
+- **0 - Reset**
+
+    - Areas outside the image are assumed to be black. The ultimate effect of this depends on the opacity settings. For an additive texture layer on the color channel, the final color will come from the preceding layers or from the base color of the surface.
+
+- **1 - Repeat**
+
+    - The image is repeated or tiled.
+
+- **2 - Mirror**
+
+    - Like repeat, but alternate tiles are mirror-reversed.
+
+- **3 - Edge**
+
+    - The color is taken from the image's nearest edge pixel.
 
 If no wrap options are specified, 1 is assumed.
 
@@ -1005,9 +994,9 @@ The transfer function is defined by an array of keys, each with an input value a
 
 An array of integers defining the interpolation for the span preceding each key. Possible values include
 
-> 0 - Linear  
-> 1 - Spline  
-> 2 - Step
+- 0 - Linear  
+- 1 - Spline  
+- 2 - Step
 
 #### Shaders
 
@@ -1139,4 +1128,9 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [WRPW](#image-wrap-amount) Image Map Width Wrap Amount  
 - [WRPH](#image-wrap-amount) Image Map Height Wrap Amount  
 
-- [XREF](#reference-clone) Clip Reference (Clone)
+- [XREF](#reference-(clone)) Clip Reference (Clone)
+
+[Original Link](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html) 
+
+[Wayback Link](https://web.archive.org/web/20151028210222/http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html)
+
