@@ -1128,7 +1128,7 @@ Just like a procedural texture layer, a shader is defined by an algorithm name (
 - [WRPW](#image-wrap-amount) Image Map Width Wrap Amount  
 - [WRPH](#image-wrap-amount) Image Map Height Wrap Amount  
 
-- [XREF](#reference-(clone)) Clip Reference (Clone)
+- [XREF](#reference-clone) Clip Reference (Clone)
 
 [Original Link](http://static.lightwave3d.com/sdk/11-6/html/filefmts/lwo2.html) 
 
